@@ -181,6 +181,12 @@ fieldset label{display:flex;gap:.5rem;align-items:baseline;padding:.25rem 0;curs
 .cmds dt{color:#b9bec6;font-weight:400;font-size:.95rem}
 .cmds dd{display:flex;gap:1rem;align-items:center;justify-content:space-between;margin-bottom:.9rem;min-width:0}
 .cmds code{overflow-x:auto;white-space:nowrap;color:#ffd23f;min-width:0}
+/* The command boxes are always black, so family dots use the dark-theme line colours. */
+.cmds{--deb:#ff7597;--rh:#74b0ff;--arch:#ffa24c;--suse:#4cd488;--ind:#d29aec}
+.cmds dt b{display:block;color:#fff}
+.cmds dt b::before{content:"";display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.45rem;background:var(--c)}
+.cmds dd:empty{margin-bottom:.9rem}
+.fam{color:var(--c);border-top:var(--track) solid var(--c);padding-top:.6rem;margin-top:2.2rem}
 .cmds button{font-size:.85rem;background:transparent;color:#fff;border:1px solid #6a6f78;border-radius:4px;padding:.2rem .6rem;cursor:pointer;flex:none}
 
 /* Apps */

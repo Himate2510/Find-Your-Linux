@@ -16,7 +16,7 @@ Then open http://localhost:8000.
 - `src/`: page bodies (`pages/`), the shared shell, distro data in `build.py` and app data in `apps.py`, minimum requirements in `requirements.py`
 - `style.css`: the transit-map design, light and dark themes, animations
 - `nav.js`: shared helpers, menu and theme button
-- `app.js`: distro filters, screenshot viewer, install page, distro finder, app list, commands
+- `app.js`: distro filters, screenshot viewer, install page, distro finder, app list, commands (including the per-family comparisons)
 - `chooser.js`: distro finder scoring
 - `quiz.js`: knowledge quiz
 - `img/`: edited images

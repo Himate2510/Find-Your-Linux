@@ -28,6 +28,7 @@
 <section id="commands">
   <h1>Installing software, family by family</h1>
   <p class="lead">Linux gets software from trusted repositories, much like an app store. Graphical software centres work too. These are the terminal versions.</p>
+  <p>Jump to <a href="#everyday">everyday commands</a>, <a href="#compare">the families side by side</a> or <a href="#only">commands only one family has</a>.</p>
   <div class="chips" role="group" aria-label="Package manager">
     <button type="button" data-pm="apt" aria-pressed="true">Debian, Ubuntu, Mint</button>
     <button type="button" data-pm="dnf" aria-pressed="false">Fedora, Rocky</button>
@@ -37,7 +38,7 @@
   </div>
   <dl class="cmds" id="cmds"></dl>
   <p class="note"><code>sudo</code> runs a command as the administrator. Read what a command does before pasting it, especially if it came from a stranger. Flatpak, Snap and AppImage are formats that work across many distros.</p>
-  <h3 class="sub">Commands that work almost everywhere</h3>
+  <h3 class="sub" id="everyday">Commands that work almost everywhere</h3>
   <div class="tablewrap"><table>
     <tbody>
       <tr><th><code>pwd</code></th><td>Show which folder you are in</td></tr>
@@ -49,6 +50,19 @@
       <tr><th><code>man ls</code></th><td>Read the manual for a command (press q to leave)</td></tr>
     </tbody>
   </table></div>
+</section>
+
+<section id="compare">
+  <h2>The same job in each family</h2>
+  <p>Choose a job to see how every family does it, and where they behave differently.</p>
+  <div class="chips" id="jobs" role="group" aria-label="Job"></div>
+  <dl class="cmds" id="bytask"></dl>
+</section>
+
+<section id="only">
+  <h2>Commands only one family has</h2>
+  <p>These are tools or habits you will not carry over when you switch.</p>
+  <div id="byfamily"></div>
 </section>
 
 <a class="next" href="install.html"><span>Next stop</span><b>Install Linux</b></a>

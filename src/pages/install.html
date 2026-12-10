@@ -1,21 +1,156 @@
 <section id="install">
   <h1>Install it without regrets</h1>
+  <p class="lead">Plan on an hour or two. The screens differ between distros, but the order is almost always the same.</p>
+  <p class="jump">Jump to <a href="#need">what you need</a>, <a href="#requirements">minimum requirements</a>, <a href="#steps">the steps</a> or <a href="#trouble">fixing problems</a>.</p>
+
+  <h2 id="need">What you need</h2>
+  <ul class="checks">
+    <li><b>A USB stick</b> of 8 GB or more. Everything on it will be erased.</li>
+    <li><b>A backup</b> of every file you would miss, kept on a different drive.</li>
+    <li><b>Mains power</b> for a laptop, so it cannot die halfway.</li>
+    <li><b>Internet</b> for updates and drivers. A network cable helps if Wi-Fi does not work at first.</li>
+    <li><b>A second device</b> such as a phone, to read this guide while your computer restarts.</li>
+  </ul>
+
+  <h2 id="requirements">Minimum requirements</h2>
+  <p>A minimum means it will install and start, not that it will feel quick. Web browsers need a lot of memory, so 4 GB or more is a sensible target.</p>
+  <div class="chips" role="group" aria-label="How much memory does your computer have?">
+    <span class="chiplabel">My computer has</span>
+    <button type="button" data-ram="999" aria-pressed="true">Any amount</button>
+    <button type="button" data-ram="1" aria-pressed="false">1 GB</button>
+    <button type="button" data-ram="2" aria-pressed="false">2 GB</button>
+    <button type="button" data-ram="4" aria-pressed="false">4 GB</button>
+    <button type="button" data-ram="8" aria-pressed="false">8 GB or more</button>
+  </div>
+  <p id="rcount" role="status"></p>
+  <div class="tablewrap"><table class="req">
+    <thead><tr><th>Distro</th><th>Processor</th><th>Memory</th><th>Free space</th><th>Source</th></tr></thead>
+    <tbody>
+{{REQROWS}}
+    </tbody>
+  </table></div>
+  <p class="note">Looked up in December 2026. Rows marked "Not confirmed" have no official figure that we could find, so treat them as a guide. Releases change, so check the source before relying on a figure.</p>
+
+  <h2 id="steps">The steps</h2>
   <ol class="steps">
-    <li><h3>Back up your files</h3><p>Copy anything important to an external drive or cloud storage. Installing can erase a disk.</p></li>
-    <li><h3>Download the image</h3><p>Get the ISO file from the distro's official website, and verify its checksum if the site gives one.</p></li>
-    <li><h3>Make a bootable USB stick</h3><p>Use Fedora Media Writer, balenaEtcher, Rufus or Ventoy. The stick gets wiped, so use an empty one.</p></li>
-    <li><h3>Boot from the stick</h3><p>Restart and open the boot menu, often with F12, F10, F9 or Esc. The key depends on the maker.</p></li>
-    <li><h3>Try before installing</h3><p>Most images run live from USB. Check Wi-Fi, sound, graphics and the trackpad.</p></li>
-    <li><h3>Install</h3><p>Choose to replace the old system or install alongside it, then follow the installer.</p></li>
-    <li><h3>Update and settle in</h3><p>Run updates, install any recommended drivers and set up automatic snapshots or backups.</p></li>
+    <li><h3>Back up your files</h3>
+      <p>Copy documents, photos, browser bookmarks and password exports to an external drive or cloud storage. Open a few of the copies to check they work.</p>
+      <p>On Windows, also note your Wi-Fi password and any software licence keys.</p></li>
+
+    <li><h3>Download the image</h3>
+      <p>Get the ISO file from the distro's official website. It is usually a few gigabytes. Then check it arrived intact by comparing its SHA-256 checksum with the one on the website.</p>
+      <dl class="how">
+        <dt>Windows</dt><dd><code>certutil -hashfile name.iso SHA256</code></dd>
+        <dt>macOS</dt><dd><code>shasum -a 256 name.iso</code></dd>
+        <dt>Linux</dt><dd><code>sha256sum name.iso</code></dd>
+      </dl></li>
+
+    <li><h3>Make a bootable USB stick</h3>
+      <p>Dragging the ISO onto the stick will not work. Use a tool that writes the image, then pick the file, pick the stick and start. Check the drive letter or name twice.</p>
+      <div class="gallery">
+        {{SHOT:in-etcher}}
+        {{SHOT:in-fmw}}
+        {{SHOT:in-rufus}}
+      </div></li>
+
+    <li><h3>Boot from the stick</h3>
+      <p>Plug it in, restart, and tap the boot menu key as soon as the computer starts. Choose the USB entry.</p>
+      <div class="tablewrap"><table class="keys">
+        <thead><tr><th>Maker</th><th>Usual boot menu key</th></tr></thead>
+        <tbody>
+          <tr><th>Dell, Lenovo</th><td>F12</td></tr>
+          <tr><th>HP</th><td>F9, or Esc first</td></tr>
+          <tr><th>Asus</th><td>Esc or F8</td></tr>
+          <tr><th>Acer</th><td>F12 (may need enabling in setup)</td></tr>
+          <tr><th>MSI</th><td>F11</td></tr>
+          <tr><th>Intel Mac</th><td>Hold Option</td></tr>
+        </tbody>
+      </table></div>
+      <p>No menu? Open the firmware setup (often F2 or Del) and move USB to the top of the boot order.</p>
+      <div class="gallery">{{SHOT:in-bootmenu}}</div></li>
+
+    <li><h3>Try before installing</h3>
+      <p>Most images start a live desktop that runs from the stick and changes nothing on your disk. Spend a few minutes testing:</p>
+      <ul>
+        <li>Wi-Fi and Bluetooth</li>
+        <li>Sound, microphone and webcam</li>
+        <li>Screen brightness, resolution and external monitors</li>
+        <li>Trackpad, keyboard layout and sleep</li>
+      </ul>
+      <div class="gallery">{{SHOT:gentoo}}</div></li>
+
+    <li><h3>Install</h3>
+      <p>Open the installer, usually an icon on the live desktop. It asks for language, keyboard, time zone, where to install, and your user name and password.</p>
+      <p>The choice that matters most is where to install:</p>
+      <dl class="how">
+        <dt>Erase the disk</dt><dd>Simplest. Everything on that disk is deleted.</dd>
+        <dt>Install alongside</dt><dd>Keeps Windows and adds a menu to choose at start-up. Needs free space.</dd>
+        <dt>Manual partitioning</dt><dd>For people who know what they want. A basic layout is an EFI partition, a root partition and optionally swap.</dd>
+      </dl>
+      <p>Pick your installer to see what it looks like:</p>
+      <div class="chips" role="group" aria-label="Installer">
+        <button type="button" data-inst="ubuntu" aria-pressed="true">Ubuntu</button>
+        <button type="button" data-inst="fedora" aria-pressed="false">Fedora</button>
+        <button type="button" data-inst="debian" aria-pressed="false">Debian</button>
+        <button type="button" data-inst="calamares" aria-pressed="false">Calamares</button>
+        <button type="button" data-inst="arch" aria-pressed="false">Arch</button>
+      </div>
+      <div class="inst" data-panel="ubuntu">
+        <h4>Ubuntu</h4>
+        <p>A friendly graphical installer. It shows a summary of every disk change before it starts, so read that screen carefully. Pictures are from Ubuntu 23.04. Linux Mint has its own installer that asks similar questions.</p>
+        <div class="gallery">{{SHOT:in-ready}}{{SHOT:in-try}}</div>
+      </div>
+      <div class="inst" data-panel="fedora">
+        <h4>Fedora Workstation</h4>
+        <p>Boot the live image, choose to install, then pick a language, the disk and how to use it. You create your user after the first restart.</p>
+        <div class="gallery">{{SHOT:in-fedora}}</div>
+      </div>
+      <div class="inst" data-panel="debian">
+        <h4>Debian</h4>
+        <p>More screens than most, with sensible defaults. When asked for software, pick a desktop environment or you will get a text-only system.</p>
+        <div class="gallery">{{SHOT:in-debian}}</div>
+      </div>
+      <div class="inst" data-panel="calamares">
+        <h4>Calamares</h4>
+        <p>Used by EndeavourOS, Manjaro, CachyOS and others. The sidebar shows where you are: location, keyboard, partitions, users, summary, install. The picture shows Debian's live edition.</p>
+        <div class="gallery">{{SHOT:in-calamares}}</div>
+      </div>
+      <div class="inst" data-panel="arch">
+        <h4>Arch</h4>
+        <p>Arch starts at a terminal. Connect to the internet, then either follow the official installation guide by hand or type <code>archinstall</code> for a menu-driven setup.</p>
+        <div class="gallery">{{SHOT:in-arch}}</div>
+      </div></li>
+
+    <li><h3>Update and settle in</h3>
+      <p>Remove the stick when asked and restart. If you kept Windows, a start-up menu like this lets you choose.</p>
+      <div class="gallery">{{SHOT:in-grub}}</div>
+      <p>Then work through these:</p>
+      <ul>
+        <li>Install all updates, with the update app or the <a href="commands.html">command for your family</a>.</li>
+        <li>Check for extra drivers, especially for NVIDIA graphics and some Wi-Fi cards.</li>
+        <li>Set up snapshots (Timeshift or Snapper) and a backup of your own files.</li>
+        <li>Add your apps. The <a href="apps.html">apps page</a> lists replacements.</li>
+      </ul>
+      <div class="gallery">{{SHOT:in-update}}</div></li>
   </ol>
+
   <div class="warn">
     <h3>Check these first</h3>
     <ul>
-      <li><b>Dual booting with Windows:</b> save your BitLocker recovery key before changing partitions.</li>
+      <li><b>Dual booting with Windows:</b> save your BitLocker recovery key, turn off Fast Startup and shrink the Windows partition from Windows Disk Management.</li>
       <li><b>Secure Boot:</b> many large distros support it. Others need it turned off in the firmware settings.</li>
       <li><b>Macs:</b> Apple silicon Macs cannot boot ordinary Linux images. Look at the Asahi Linux project.</li>
       <li><b>Not ready yet?</b> Run a distro inside VirtualBox or GNOME Boxes, or use WSL on Windows.</li>
     </ul>
+  </div>
+
+  <h2 id="trouble" class="sub">If something goes wrong</h2>
+  <div class="gloss">
+    <details><summary>The USB stick does not appear</summary><p>Try another port, write the stick again, and check that USB boot is allowed in the firmware setup.</p></details>
+    <details><summary>Black screen after choosing the stick</summary><p>Often a graphics driver. Look for a "safe graphics" or "nomodeset" entry in the start-up menu.</p></details>
+    <details><summary>The installer cannot see your disk</summary><p>Some laptops use Intel RST or RAID mode. Switching to AHCI helps, but read how to do it safely first if you keep Windows.</p></details>
+    <details><summary>No Wi-Fi</summary><p>Use a cable or share your phone's connection over USB, then update and look for drivers.</p></details>
+    <details><summary>Windows is missing from the menu</summary><p>Check that Windows still starts from the firmware boot menu. If it does, your distro's guide explains how to add it back.</p></details>
+    <details><summary>The clock is wrong in Windows</summary><p>The two systems read the hardware clock differently. Setting Linux to local time or Windows to UTC fixes it.</p></details>
   </div>
 </section>

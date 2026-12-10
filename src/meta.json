@@ -228,5 +228,89 @@
   "licurl": "http://www.gnu.org/licenses/gpl.html",
   "attrib": "",
   "credit": "https://www.xfce.org/about/screenshots"
+ },
+ "in-etcher": {
+  "title": "File:Etcher 1.4.9 running on Windows 10.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Etcher_1.4.9_running_on_Windows_10.png",
+  "author": "Ctaetcsh",
+  "license": "Apache License 2.0",
+  "licurl": "http://www.apache.org/licenses/LICENSE-2.0"
+ },
+ "in-rufus": {
+  "title": "File:Rufus.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Rufus.png",
+  "author": "Evelyn Marie",
+  "license": "GPLv3",
+  "licurl": "http://www.gnu.org/licenses/gpl-3.0.html"
+ },
+ "in-fmw": {
+  "title": "File:Fedora Media Writer v5.0.6.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Fedora_Media_Writer_v5.0.6.png",
+  "author": "ZalnaRs",
+  "license": "GPL",
+  "licurl": "http://www.gnu.org/licenses/gpl.html"
+ },
+ "in-bootmenu": {
+  "title": "File:Lenovo ThinkPad T470 UEFI BIOS 1.75 setup - boot menu selection.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Lenovo_ThinkPad_T470_UEFI_BIOS_1.75_setup_-_boot_menu_selection.JPG",
+  "author": "Paowee",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "in-try": {
+  "title": "File:Ubuntu 23.04 install screen.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Ubuntu_23.04_install_screen.png",
+  "author": "Canonical Ltd.",
+  "license": "GPLv3",
+  "licurl": "http://www.gnu.org/licenses/gpl-3.0.html"
+ },
+ "in-ready": {
+  "title": "File:Ubuntu Ready to install screen.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Ubuntu_Ready_to_install_screen.png",
+  "author": "Miquel Adroer",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "in-grub": {
+  "title": "File:Grub2.02 DualBoot Ubuntu and Windows.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Grub2.02_DualBoot_Ubuntu_and_Windows.jpg",
+  "author": "TiloWiki",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "in-fedora": {
+  "title": "File:Anaconda WebUI Installer - Fedora Workstation 42.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Anaconda_WebUI_Installer_-_Fedora_Workstation_42.png",
+  "author": "Anaconda Team",
+  "license": "GPL",
+  "licurl": "http://www.gnu.org/licenses/gpl.html"
+ },
+ "in-debian": {
+  "title": "File:Debian 12 Graphical Installer.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Debian_12_Graphical_Installer.png",
+  "author": "Paowee",
+  "license": "GPL",
+  "licurl": "http://www.gnu.org/licenses/gpl.html"
+ },
+ "in-calamares": {
+  "title": "File:Calamares Installer, Debian 12 screenshot.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Calamares_Installer,_Debian_12_screenshot.png",
+  "author": "Debian developers, The Calamares team",
+  "license": "GPLv3",
+  "licurl": "http://www.gnu.org/licenses/gpl-3.0.html"
+ },
+ "in-arch": {
+  "title": "File:Archinstall, Minimal.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Archinstall,_Minimal.png",
+  "author": "Paowee",
+  "license": "GPL",
+  "licurl": "http://www.gnu.org/licenses/gpl.html"
+ },
+ "in-update": {
+  "title": "File:Linux Mint 22.1 mintupdate.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Linux_Mint_22.1_mintupdate.png",
+  "author": "Clement Lefebvre",
+  "license": "GPL",
+  "licurl": "http://www.gnu.org/licenses/gpl.html"
  }
 }

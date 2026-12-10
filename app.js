@@ -86,6 +86,28 @@ if (apps.length) {
   apply();
 }
 
+// Install page: memory buttons and installer tabs
+const rows = $$('.req tbody tr');
+if (rows.length) {
+  const pick = has => {
+    $$('[data-ram]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.ram === has));
+    let n = 0;
+    rows.forEach(r => { const ok = +r.dataset.need <= has; r.classList.toggle('over', !ok); if (ok) n++; });
+    $('#rcount').textContent = has === 999 ? `${rows.length} distros` : `${n} of ${rows.length} distros meet their memory figure. The rest are faded.`;
+  };
+  $$('[data-ram]').forEach(b => b.addEventListener('click', () => pick(+b.dataset.ram)));
+  pick(999);
+}
+const panels = $$('.inst');
+if (panels.length) {
+  const show = key => {
+    $$('[data-inst]').forEach(b => b.setAttribute('aria-pressed', b.dataset.inst === key));
+    panels.forEach(x => x.hidden = x.dataset.panel !== key);
+  };
+  $$('[data-inst]').forEach(b => b.addEventListener('click', () => transition(() => show(b.dataset.inst))));
+  show('ubuntu');
+}
+
 // Package manager commands
 if ($('#cmds')) {
   const PM = {

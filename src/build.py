@@ -1,6 +1,7 @@
 """Builds the pages. Run from anywhere: python3 src/build.py"""
 import json, re, html, pathlib
 from apps import APPS, CATS
+from requirements import REQ
 
 SRC = pathlib.Path(__file__).resolve().parent
 OUT = SRC.parent
@@ -65,7 +66,7 @@ def card(d):
 <p><strong>Good for:</strong> {e(good)}</p>
 <p><strong>Watch out:</strong> {e(watch)}</p>
 <details><summary>Technical details</summary><dl>
-<dt>Built on</dt><dd>{e(base)}</dd><dt>Updates</dt><dd>{e(upd)}</dd><dt>Packages</dt><dd>{e(pkg)}</dd><dt>Desktop</dt><dd>{e(desk)}</dd></dl></details>
+<dt>Built on</dt><dd>{e(base)}</dd><dt>Updates</dt><dd>{e(upd)}</dd><dt>Packages</dt><dd>{e(pkg)}</dd><dt>Desktop</dt><dd>{e(desk)}</dd><dt>Minimum</dt><dd>Memory: {e(REQ[k][1])}. Free space: {e(REQ[k][2])}.{"" if REQ[k][4] else " Not confirmed."} <a href="install.html#requirements">All requirements</a></dd></dl></details>
 <p class="shotcap">Pictured: {e(cap)}. <a href="{url}" target="_blank" rel="noopener">Visit the {e(name)} website</a></p></div></article>'''
 CARDS = '\n'.join(card(d) for d in D)
 
@@ -76,6 +77,7 @@ def credit(k, v):
     if k == 'tux': author = 'Larry Ewing (lewing@isc.tamu.edu) and The GIMP; vector version by Simon Budig and Garrett LeSage'
     if k == 'torvalds': change = 'cropped, resized, converted to WebP'
     elif k == 'tux': change = 'trimmed, resized, converted to WebP'
+    elif k.startswith('in-'): change = 'resized, converted to WebP'
     else: change = 'resized and converted to WebP; some also cropped'
     title = v['title'].replace('File:', '').rsplit('.', 1)[0]
     lic = v['license']
@@ -95,6 +97,34 @@ def app(a):
 APPHTML = '\n'.join(app(a) for a in APPS)
 CATCHIPS = '\n'.join(f'      <button type="button" data-cat="{k}" aria-pressed="false">{v}</button>' for k, v in CATS.items())
 
+# Install walkthrough pictures: file name, width, height, caption
+SHOTS = {
+ 'in-etcher': (802, 507, 'balenaEtcher: select the image, select the drive, flash'),
+ 'in-fmw': (662, 539, 'Fedora Media Writer can download the image for you'),
+ 'in-rufus': (474, 719, 'Rufus on Windows, with an Ubuntu image selected'),
+ 'in-bootmenu': (1103, 900, 'Boot device choices in a ThinkPad setup screen'),
+ 'gentoo': (1280, 720, 'A live session: Gentoo running from USB with KDE Plasma'),
+ 'in-ready': (959, 678, 'Ubuntu lists the disk changes before making them (partly in Catalan)'),
+ 'in-try': (1200, 678, 'Ubuntu copying files'),
+ 'in-fedora': (1200, 675, 'Fedora 42 installer, language screen'),
+ 'in-debian': (800, 600, 'Debian 12 installer, language screen'),
+ 'in-calamares': (1186, 821, 'Calamares welcome screen with its steps in the sidebar'),
+ 'in-arch': (1200, 750, 'archinstall asking you to confirm the configuration'),
+ 'in-grub': (1200, 643, 'The GRUB menu offering Ubuntu or Windows'),
+ 'in-update': (790, 602, 'Linux Mint Update Manager'),
+}
+def shot(m):
+    k = m.group(1); w, h, cap = SHOTS[k]
+    return f'<figure class="step-shot"><button type="button" class="shot" data-full="img/{k}.webp" data-cap="{e(cap)}" aria-label="Enlarge: {e(cap)}"><img src="img/{k}.webp" width="{w}" height="{h}" loading="lazy" alt="{e(cap)}"></button><figcaption>{e(cap)}</figcaption></figure>'
+
+def reqrow(d):
+    k, name = d[0], d[1]
+    cpu, mem, disk, ram, ok, url, note = REQ[k]
+    flag = '' if ok else ' <span class="unsure">Not confirmed</span>'
+    note = f'<small>{e(note)}</small>' if note else ''
+    return f'<tr data-need="{ram}"><th><a href="distros.html#d-{k}">{e(name)}</a>{flag}{note}</th><td data-label="Processor">{e(cpu)}</td><td data-label="Memory">{e(mem)}</td><td data-label="Free space">{e(disk)}</td><td data-label="Source"><a href="{e(url)}" target="_blank" rel="noopener">{"Official page" if ok else "Project site"}</a></td></tr>'
+REQROWS = '\n'.join(reqrow(d) for d in D)
+
 # file, nav label, title, description, scripts
 PAGES = [
  ('index', 'What it is', 'Find your Linux', 'A beginner guide to Linux and its distributions. Explore a family tree of distros, learn what a kernel and a distro are, then choose and install one.', []),
@@ -104,7 +134,7 @@ PAGES = [
  ('desktops', 'Desktops', 'Linux desktop environments', 'GNOME, KDE Plasma, Xfce and Cinnamon compared with screenshots and close-ups.', []),
  ('apps', 'Apps', 'Apps that do not run on Linux', 'Windows and macOS apps without Linux support, with free, paid and open source alternatives you can filter.', ['app']),
  ('commands', 'Commands', 'Linux commands', 'Package manager commands for each Linux family and everyday terminal commands.', ['app']),
- ('install', 'Install', 'Install Linux', 'Seven steps to install Linux safely, and what to check first.', []),
+ ('install', 'Install', 'Install Linux', 'Install Linux step by step with screenshots, check minimum requirements for 18 distros and fix common problems.', ['app']),
  ('glossary', 'Glossary', 'Linux glossary', 'Plain definitions of Linux words such as distro, kernel, shell and ISO.', []),
  ('quiz', 'Quiz', 'Linux quiz', 'A ten question quiz on Linux basics with explanations and a score.', ['quiz']),
  ('credits', None, 'Image credits', 'Authors and licences of the images in this Linux guide.', []),
@@ -116,9 +146,10 @@ for i, (slug, label, title, desc, scripts) in enumerate(PAGES):
     nav = ''.join(f'<a href="{s}.html"{" aria-current=page" if s == slug else ""}>{l}</a>' for s, l, *_ in ORDER)
     nxt = f'<p class="next">Next: <a href="{ORDER[i+1][0]}.html">{ORDER[i+1][2]}</a></p>' if label and i + 1 < len(ORDER) else ''
     body = (SRC / 'pages' / f'{slug}.html').read_text()
-    for key, val in (('TREE', TREE), ('CARDS', CARDS), ('CREDITS', CREDITS), ('APPS', APPHTML), ('CATCHIPS', CATCHIPS)):
+    for key, val in (('TREE', TREE), ('CARDS', CARDS), ('CREDITS', CREDITS), ('APPS', APPHTML), ('CATCHIPS', CATCHIPS), ('REQROWS', REQROWS)):
         body = body.replace('{{' + key + '}}', val)
-    if slug == 'distros': body += DIALOG
+    body = re.sub(r'\{\{SHOT:([\w-]+)\}\}', shot, body)
+    if slug in ('distros', 'install'): body += DIALOG
     js = '\n'.join(f'<script src="{n}.js"></script>' for n in ['nav'] + scripts)
     page = shell
     for key, val in (('TITLE', title), ('SEARCH', desc), ('SLUG', slug), ('NAV', nav), ('BODY', body), ('NEXT', nxt), ('SCRIPTS', js)):

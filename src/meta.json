@@ -1,0 +1,232 @@
+{
+ "tux": {
+  "file": "img/tux.png",
+  "title": "File:Tux.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tux.svg",
+  "author": "Larry Ewing, Simon Budig, Garrett LeSage",
+  "license": "Attribution",
+  "licurl": "",
+  "attrib": "Larry Ewing (lewing@isc.tamu.edu) and The GIMP",
+  "credit": "https://isc.tamu.edu/~lewing/linux/, http://www.home.unix-ag.org/simon/penguin/, garrett/Tux on GitHub"
+ },
+ "torvalds": {
+  "file": "img/torvalds.jpg",
+  "title": "File:LinuxCon Europe Linus Torvalds 03 (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:LinuxCon_Europe_Linus_Torvalds_03_(cropped).jpg",
+  "author": "Krd (photo)Von Sprat (crop/extraction)",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "attrib": "",
+  "credit": "File:LinuxCon Europe Linus Torvalds 03.jpg"
+ },
+ "debian": {
+  "file": "img/debian.png",
+  "title": "File:Debian 13 (Trixie) screenshot - using GNOME desktop.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Debian_13_(Trixie)_screenshot_-_using_GNOME_desktop.png",
+  "author": "The Debian Project",
+  "license": "GPL",
+  "licurl": "http://www.gnu.org/licenses/gpl.html",
+  "attrib": "",
+  "credit": "Free software screenshot"
+ },
+ "ubuntu": {
+  "file": "img/ubuntu.png",
+  "title": "File:Ubuntu 26.04 LTS default desktop - English.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Ubuntu_26.04_LTS_default_desktop_-_English.png",
+  "author": "Canonical Limited",
+  "license": "GPL",
+  "licurl": "http://www.gnu.org/licenses/gpl.html",
+  "attrib": "",
+  "credit": "Free software screenshot"
+ },
+ "mint": {
+  "file": "img/mint.png",
+  "title": "File:Linux Mint 22.3 \"Zena\" - English.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Linux_Mint_22.3_%22Zena%22_-_English.png",
+  "author": "Linux Mint Team",
+  "license": "GPL",
+  "licurl": "http://www.gnu.org/licenses/gpl.html",
+  "attrib": "",
+  "credit": "Screenshot captured from Mint ISO"
+ },
+ "popos": {
+  "file": "img/popos.png",
+  "title": "File:Pop! OS 24.04 LTS custom Pop wallpaper - English.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Pop!_OS_24.04_LTS_custom_Pop_wallpaper_-_English.png",
+  "author": "System76",
+  "license": "GPLv3",
+  "licurl": "http://www.gnu.org/licenses/gpl-3.0.html",
+  "attrib": "",
+  "credit": "Free software screenshot"
+ },
+ "zorin": {
+  "file": "img/zorin.png",
+  "title": "File:Zorin OS 17.3 Desktop.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Zorin_OS_17.3_Desktop.png",
+  "author": "Average USA patriot",
+  "license": "CC0",
+  "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "attrib": "",
+  "credit": "Own work"
+ },
+ "elementary": {
+  "file": "img/elementary.png",
+  "title": "File:Elementary OS 8.0 default desktop - English.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Elementary_OS_8.0_default_desktop_-_English.png",
+  "author": "elementary, Inc.",
+  "license": "GPLv3",
+  "licurl": "http://www.gnu.org/licenses/gpl-3.0.html",
+  "attrib": "",
+  "credit": "Free software screenshot"
+ },
+ "fedora": {
+  "file": "img/fedora.png",
+  "title": "File:Fedora Workstation 42.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Fedora_Workstation_42.png",
+  "author": "The Fedora Project",
+  "license": "GPL",
+  "licurl": "http://www.gnu.org/licenses/gpl.html",
+  "attrib": "",
+  "credit": "Free software screenshot"
+ },
+ "rocky": {
+  "file": "img/rocky.png",
+  "title": "File:Rocky Linux 10 Workstation.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Rocky_Linux_10_Workstation.png",
+  "author": "OS: Rocky Enterprise Software Foundation, Screenshot: ZalnaRs",
+  "license": "GPL",
+  "licurl": "http://www.gnu.org/licenses/gpl.html",
+  "attrib": "",
+  "credit": "Own work"
+ },
+ "arch": {
+  "file": "img/arch.png",
+  "title": "File:Arch Linux screenshot, 12.06.2024.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Arch_Linux_screenshot,_12.06.2024.png",
+  "author": "Arch Linux developers",
+  "license": "GPL",
+  "licurl": "http://www.gnu.org/licenses/gpl.html",
+  "attrib": "",
+  "credit": "Taken from a VM running Arch Linux."
+ },
+ "endeavour": {
+  "file": "img/endeavour.png",
+  "title": "File:EndeavourOS Titan 2026.03.06.png",
+  "page": "https://commons.wikimedia.org/wiki/File:EndeavourOS_Titan_2026.03.06.png",
+  "author": "Bryan Poerwoatmodjo, Fernando Omiechuk Frozi, Johannes Kamprad, Manuel, et al",
+  "license": "GPL",
+  "licurl": "http://www.gnu.org/licenses/gpl.html",
+  "attrib": "",
+  "credit": "Free software screenshot"
+ },
+ "cachyos": {
+  "file": "img/cachyos.png",
+  "title": "File:CachyOS 2024.01.21 GNOME default desktop - English.png",
+  "page": "https://commons.wikimedia.org/wiki/File:CachyOS_2024.01.21_GNOME_default_desktop_-_English.png",
+  "author": "CachyOS Team",
+  "license": "GPL",
+  "licurl": "http://www.gnu.org/licenses/gpl.html",
+  "attrib": "",
+  "credit": "Free software screenshot"
+ },
+ "manjaro": {
+  "file": "img/manjaro.png",
+  "title": "File:Manjaro-xfce4-with-wikipedia-222.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Manjaro-xfce4-with-wikipedia-222.png",
+  "author": "Manjaro GmbH & Co. KG",
+  "license": "GPL",
+  "licurl": "http://www.gnu.org/licenses/gpl.html",
+  "attrib": "",
+  "credit": "Free software screenshot"
+ },
+ "opensuse": {
+  "file": "img/opensuse.png",
+  "title": "File:KDE Plasma 6 screenshot (openSUSE dark mode).png",
+  "page": "https://commons.wikimedia.org/wiki/File:KDE_Plasma_6_screenshot_(openSUSE_dark_mode).png",
+  "author": "Software:\nKDE Project and openSUSE\nScreenshot: \n\nVulcanSphere",
+  "license": "GPL",
+  "licurl": "http://www.gnu.org/licenses/gpl.html",
+  "attrib": "",
+  "credit": "Self-taken; derivative work"
+ },
+ "gentoo": {
+  "file": "img/gentoo.png",
+  "title": "File:Gentoo Live GUI USB running KDE.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Gentoo_Live_GUI_USB_running_KDE.png",
+  "author": "Gentoo and KDE Developers",
+  "license": "CC BY-SA 3.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "attrib": "",
+  "credit": "Own work"
+ },
+ "nixos": {
+  "file": "img/nixos.png",
+  "title": "File:NixOS 21.11 GNOME default desktop - English.png",
+  "page": "https://commons.wikimedia.org/wiki/File:NixOS_21.11_GNOME_default_desktop_-_English.png",
+  "author": "NixOS contributors (NixOS Foundation)",
+  "license": "GPL",
+  "licurl": "http://www.gnu.org/licenses/gpl.html",
+  "attrib": "",
+  "credit": "Free software screen shot"
+ },
+ "alpine": {
+  "file": "img/alpine.png",
+  "title": "File:Alpine Linux 3.19 in Xfce 4.19.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Alpine_Linux_3.19_in_Xfce_4.19.png",
+  "author": "GatoVerde95",
+  "license": "GPL",
+  "licurl": "http://www.gnu.org/licenses/gpl.html",
+  "attrib": "",
+  "credit": "Own work"
+ },
+ "kali": {
+  "file": "img/kali.png",
+  "title": "File:Kali Linux 2021.2.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Kali_Linux_2021.2.png",
+  "author": "Purpurreiher",
+  "license": "GPL",
+  "licurl": "http://www.gnu.org/licenses/gpl.html",
+  "attrib": "",
+  "credit": "Own work"
+ },
+ "mx": {
+  "file": "img/mx.png",
+  "title": "File:MX Linux-21.1.en.png",
+  "page": "https://commons.wikimedia.org/wiki/File:MX_Linux-21.1.en.png",
+  "author": "MX Linux dev team",
+  "license": "GPL",
+  "licurl": "http://www.gnu.org/licenses/gpl.html",
+  "attrib": "",
+  "credit": "https://mxlinux.org/"
+ },
+ "gnome": {
+  "file": "img/gnome.png",
+  "title": "File:GNOME 43.png",
+  "page": "https://commons.wikimedia.org/wiki/File:GNOME_43.png",
+  "author": "The GNOME project",
+  "license": "CC BY-SA 4.0",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "attrib": "",
+  "credit": "Gamingonlinux, It's FOSS"
+ },
+ "plasma": {
+  "file": "img/plasma.png",
+  "title": "File:KDE Plasma 6.6.4.png",
+  "page": "https://commons.wikimedia.org/wiki/File:KDE_Plasma_6.6.4.png",
+  "author": "Jonahplayz",
+  "license": "CC0",
+  "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "attrib": "",
+  "credit": "Own work"
+ },
+ "xfce": {
+  "file": "img/xfce.png",
+  "title": "File:XFCE 4.20.png",
+  "page": "https://commons.wikimedia.org/wiki/File:XFCE_4.20.png",
+  "author": "Unknown authorUnknown author",
+  "license": "GPL",
+  "licurl": "http://www.gnu.org/licenses/gpl.html",
+  "attrib": "",
+  "credit": "https://www.xfce.org/about/screenshots"
+ }
+}

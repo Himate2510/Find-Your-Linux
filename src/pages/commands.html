@@ -1,0 +1,25 @@
+<section id="commands">
+  <h1>Installing software, family by family</h1>
+  <p class="lead">Linux gets software from trusted repositories, much like an app store. Graphical software centres work too. These are the terminal versions.</p>
+  <div class="chips" role="group" aria-label="Package manager">
+    <button type="button" data-pm="apt" aria-pressed="true">Debian, Ubuntu, Mint</button>
+    <button type="button" data-pm="dnf" aria-pressed="false">Fedora, Rocky</button>
+    <button type="button" data-pm="pacman" aria-pressed="false">Arch family</button>
+    <button type="button" data-pm="zypper" aria-pressed="false">openSUSE</button>
+    <button type="button" data-pm="apk" aria-pressed="false">Alpine</button>
+  </div>
+  <dl class="cmds" id="cmds"></dl>
+  <p class="note"><code>sudo</code> runs a command as the administrator. Read what a command does before pasting it, especially if it came from a stranger. Flatpak, Snap and AppImage are formats that work across many distros.</p>
+  <h3 class="sub">Commands that work almost everywhere</h3>
+  <div class="tablewrap"><table>
+    <tbody>
+      <tr><th><code>pwd</code></th><td>Show which folder you are in</td></tr>
+      <tr><th><code>ls</code></th><td>List what is in a folder</td></tr>
+      <tr><th><code>cd Documents</code></th><td>Move into a folder</td></tr>
+      <tr><th><code>mkdir photos</code></th><td>Make a new folder</td></tr>
+      <tr><th><code>cp a.txt b.txt</code></th><td>Copy a file</td></tr>
+      <tr><th><code>mv a.txt old/</code></th><td>Move or rename a file</td></tr>
+      <tr><th><code>man ls</code></th><td>Read the manual for a command (press q to leave)</td></tr>
+    </tbody>
+  </table></div>
+</section>

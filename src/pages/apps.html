@@ -1,0 +1,21 @@
+<section id="apps">
+  <h1>Apps that don't run on Linux</h1>
+  <p class="lead">Check this list before you switch. Each entry is an app made for Windows or macOS, with what you can use instead. Many other apps also work as websites. Checked December 2026.</p>
+  <div class="filters">
+    <div class="chips" role="group" aria-label="Filter by kind of app">
+      <button type="button" data-cat="all" aria-pressed="true">All kinds</button>
+{{CATCHIPS}}
+    </div>
+    <div class="chips" role="group" aria-label="Show alternatives that are">
+      <button type="button" data-tag="free" aria-pressed="false">Free</button>
+      <button type="button" data-tag="paid" aria-pressed="false">Paid</button>
+      <button type="button" data-tag="oss" aria-pressed="false">Open source</button>
+    </div>
+    <label class="search">Search <input type="search" id="aq" placeholder="Photoshop, video, office"></label>
+  </div>
+  <p id="acount" role="status"></p>
+  <div class="apps">
+{{APPS}}
+  </div>
+  <p class="note">"Free" includes apps with a free edition or plan. An app marked both free and paid offers each. Game support changes often, so check <a href="https://www.protondb.com" target="_blank" rel="noopener">ProtonDB</a> and <a href="https://areweanticheatyet.com" target="_blank" rel="noopener">Are We Anti-Cheat Yet</a>.</p>
+</section>

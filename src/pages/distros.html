@@ -1,0 +1,20 @@
+<section id="distros">
+  <h1>Meet the distros</h1>
+  <p class="lead">Select a screenshot to see it larger. Looks can be changed on almost any distro, so judge the updates and community as much as the picture.</p>
+  <div class="filters">
+    <div class="chips" role="group" aria-label="Filter by family">
+      <button type="button" data-f="all" aria-pressed="true">All families</button>
+      <button type="button" data-f="deb" aria-pressed="false">Debian</button>
+      <button type="button" data-f="rh" aria-pressed="false">Red Hat</button>
+      <button type="button" data-f="arch" aria-pressed="false">Arch</button>
+      <button type="button" data-f="suse" aria-pressed="false">SUSE</button>
+      <button type="button" data-f="ind" aria-pressed="false">Independent</button>
+    </div>
+    <label class="check"><input type="checkbox" id="easy"> Only beginner friendly</label>
+    <label class="search">Search <input type="search" id="q" placeholder="gaming, server, old laptop"></label>
+  </div>
+  <p id="count" role="status"></p>
+  <div class="grid">
+{{CARDS}}
+  </div>
+</section>

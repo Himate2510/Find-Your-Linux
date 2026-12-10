@@ -1,4 +1,4 @@
-/* Layout: a family tree as the opening, then one readable column of sections that widens for galleries. */
+/* Layout: one topic per page; the home page opens on the family tree. */
 :root{
   --bg:#f2f5f8; --surface:#ffffff; --ink:#142138; --muted:#4d5b73; --line:#cfd8e3; --accent:#f2b705; --link:#1b55b8;
   --deb:#b8185a; --rh:#2b58c4; --arch:#08758a; --suse:#357a26; --ind:#6d45b5;
@@ -14,13 +14,16 @@
   --deb:#ff77ab; --rh:#85a8ff; --arch:#4fd0e6; --suse:#85d172; --ind:#bb9bff; color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem;scrollbar-gutter:stable}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 var(--body)}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--link)}
 h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0 0 .5em}
 h1{font-size:clamp(2.3rem,5.5vw,4rem);font-weight:800;letter-spacing:-.02em}
+main>section:first-child:not(.hero){padding-top:3rem}
+main>section:first-child:not(.hero)>h1{font-size:clamp(2.1rem,4.5vw,3.2rem)}
+main:focus{outline:0}
 h2{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;letter-spacing:-.015em}
 h3{font-size:1.25rem;font-weight:800}
 p{margin:0 0 1em;max-width:68ch}
@@ -30,9 +33,11 @@ code{font-family:var(--mono);font-size:.9em}
 
 .top{position:sticky;top:0;z-index:10;display:flex;gap:1.5rem;align-items:center;padding:.6rem max(1rem,calc((100vw - 1180px)/2));background:var(--surface);border-bottom:4px solid var(--accent)}
 .brand{display:flex;gap:.5rem;align-items:center;font:800 1.1rem var(--display);color:var(--ink);text-decoration:none;white-space:nowrap}
-.top nav{display:flex;gap:1.1rem;overflow-x:auto;min-width:0;margin-left:auto;white-space:nowrap;font-size:.95rem}
+.top nav{position:relative;display:flex;gap:1.1rem;overflow-x:auto;min-width:0;margin-left:auto;white-space:nowrap;font-size:.95rem}
 .top nav a{color:var(--ink);text-decoration:none;padding:.25rem 0}
 .top nav a:hover{text-decoration:underline}
+.top nav a[aria-current]{font-weight:700;position:relative;text-decoration:none}
+.top nav a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:var(--ink);view-transition-name:nav-mark}
 
 main{max-width:1180px;margin:0 auto;padding:0 1rem}
 section{padding:4rem 0 1rem}
@@ -50,7 +55,8 @@ section{padding:4rem 0 1rem}
 .trunk{display:flex;flex-direction:column;align-items:center}
 .trunk span{font:800 1.1rem var(--display);margin:.4rem 0}
 .trunk::after{content:"";width:3px;height:24px;background:var(--ink)}
-.branches{display:grid;grid-template-columns:1.25fr 1.25fr 1.1fr .9fr .9fr;border-top:3px solid var(--ink)}
+.branches{display:grid;grid-template-columns:1.25fr 1.25fr 1.1fr .9fr .9fr;position:relative}
+.branches::before{content:"";position:absolute;left:0;right:0;top:-3px;border-top:3px solid var(--ink)}
 .branch{--c:var(--ink);padding:0 .5rem;min-width:0}
 .f-deb{--c:var(--deb)}.f-rh{--c:var(--rh)}.f-arch{--c:var(--arch)}.f-suse{--c:var(--suse)}.f-ind{--c:var(--ind)}
 .branch h3{color:var(--c);border-top:7px solid var(--c);margin:-5px 0 .8rem;padding-top:.7rem}
@@ -59,9 +65,9 @@ section{padding:4rem 0 1rem}
 .tree li{margin:.45rem 0}
 .tree ul ul>li{position:relative}
 .tree ul ul>li::before{content:"";position:absolute;left:-.7rem;top:1.1rem;width:.7rem;border-top:2px solid var(--c)}
-.node{display:inline-block;font:700 .95rem/1.25 var(--body);color:var(--ink);background:var(--surface);border:2px solid var(--c);border-radius:6px;padding:.4rem .6rem;text-align:left;max-width:100%}
-button.node{cursor:pointer}
-button.node:hover{background:var(--c);color:var(--bg)}
+.node{display:inline-block;text-decoration:none;font:700 .95rem/1.25 var(--body);color:var(--ink);background:var(--surface);border:2px solid var(--c);border-radius:6px;padding:.4rem .6rem;text-align:left;max-width:100%}
+a.node{transition:background-color .15s,color .15s,translate .15s}
+a.node:hover{background:var(--c);color:var(--bg);translate:3px 0}
 .node.ghost{border-style:dashed;color:var(--muted);font-weight:400}
 
 .split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:3rem;align-items:start}
@@ -90,7 +96,8 @@ input[type=search]{font:inherit;padding:.35rem .7rem;border:2px solid var(--line
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:1.5rem;align-items:start}
 .distro{background:var(--surface);border-radius:12px;overflow:hidden;border-bottom:6px solid var(--c)}
 .distro[hidden]{display:none}
-.distro.flash{outline:4px solid var(--accent)}
+.distro.flash{animation:arrive 1.8s ease-out}
+@keyframes arrive{0%,55%{outline:4px solid var(--accent);outline-offset:0}100%{outline:4px solid transparent;outline-offset:14px}}
 .shot{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .shot img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .distro .body{padding:1rem 1.1rem}
@@ -111,8 +118,9 @@ input{accent-color:var(--link)}
 .pick{background:var(--surface);border-radius:12px;overflow:hidden}
 .pick.first{outline:4px solid var(--accent)}
 .pick div{padding:.9rem 1rem}
+.pick h2{font-size:1.25rem}
 .pick ul{padding-left:1.1rem;margin:.4rem 0 .8rem}
-.pick button{font:700 .95rem var(--body);background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:.45rem .8rem;cursor:pointer}
+.pick .btn{display:inline-block;font-size:.95rem;padding:.45rem .8rem}
 .checks{padding-left:1.2rem;max-width:72ch}.checks li{margin-bottom:.4rem}
 
 .desks{display:grid;gap:2.5rem}
@@ -145,8 +153,107 @@ dialog img{width:100%}
 dialog p{margin:.6rem 0}
 dialog button{font:700 1rem var(--body);padding:.4rem 1rem;cursor:pointer}
 
+.next{margin:3rem 0 0;font:800 1.3rem var(--display)}
+footer a{margin:0 .6rem}
+.credits{columns:2 22rem}
+
+/* Apps */
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:1.25rem;align-items:start}
+.app{background:var(--surface);border-radius:12px;padding:1.1rem 1.2rem}
+.app h2{font-size:1.35rem;margin-bottom:.35rem}
+.app h3{font-size:1rem;margin:.8rem 0 .3rem;border-top:1px solid var(--line);padding-top:.7rem}
+.app .meta{display:flex;flex-wrap:wrap;gap:.3rem .8rem;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:.4rem}
+.appnote{font-size:.95rem;margin-bottom:0}
+.status{font-weight:700;border-radius:4px;padding:0 .5rem;border:2px solid var(--deb);color:var(--deb)}
+.status.soon{border-color:var(--arch);color:var(--arch)}
+.app ul{list-style:none;margin:0;padding:0}
+.app li{padding:.35rem 0}
+.app [hidden],.app[hidden]{display:none}
+.why{display:block;font-size:.92rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;line-height:1.5;border-radius:99px;padding:0 .55rem;margin-left:.25rem;border:1.5px solid var(--c)}
+.t-free{--c:var(--suse)}.t-paid{--c:var(--rh)}.t-oss{--c:var(--ind)}
+
+/* Knowledge quiz */
+#test{max-width:46rem;margin:0 auto}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:1.5rem 0}
+.progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .45s cubic-bezier(.3,.7,.2,1)}
+.qcard h2{font-size:1.6rem}.qcard h2:focus{outline:0}
+.qcard .count{color:var(--muted);margin-bottom:.3rem}
+.choices{display:grid;gap:.6rem;margin-bottom:1rem}
+.choice{font:inherit;text-align:left;cursor:pointer;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:.75rem 1rem;transition:border-color .15s,translate .15s}
+.choice:hover:not([aria-disabled]){border-color:var(--ink);translate:4px 0}
+.choice[aria-disabled]{cursor:default}
+.choice.right{border-color:var(--suse);box-shadow:inset 6px 0 var(--suse);font-weight:700}
+.choice.right::after{content:" \2713"}
+.choice.wrong{border-color:var(--deb);box-shadow:inset 6px 0 var(--deb)}
+.choice.wrong::after{content:" \2717"}
+.feedback:empty{margin:0}
+button.btn{font:700 1rem var(--body);border:0;cursor:pointer}
+button.btn[hidden]{display:none}
+.result-card{text-align:center}
+.result-card ul{text-align:left}
+.result-card li{margin-bottom:.5rem}
+@property --fill{syntax:"<number>";inherits:false;initial-value:0}
+.ring{--fill:var(--score);width:11rem;height:11rem;margin:0 auto 1rem;border-radius:50%;display:grid;place-items:center;background:radial-gradient(var(--bg) 62%,transparent 63%),conic-gradient(var(--accent) calc(var(--fill)*1%),var(--line) 0);font:800 2.4rem var(--display)}
+
+/* Screenshot viewer, glossary: open and close smoothly */
+dialog,dialog::backdrop{opacity:0;transition:opacity .25s,scale .25s,overlay .25s allow-discrete,display .25s allow-discrete}
+dialog{scale:.94}
+dialog[open]{opacity:1;scale:1}
+dialog[open]::backdrop{opacity:1}
+@starting-style{dialog[open]{opacity:0;scale:.94}dialog[open]::backdrop{opacity:0}}
+:root{interpolate-size:allow-keywords}
+details::details-content{height:0;overflow:clip;transition:height .3s ease,content-visibility .3s allow-discrete}
+details[open]::details-content{height:auto}
+
+/* Motion: pages hand over to each other, and the family tree grows once. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .top{view-transition-name:masthead}
+  main{view-transition-name:page}
+  .morphing main{view-transition-name:none}
+  ::view-transition-old(page){animation:leave .18s ease-in both}
+  ::view-transition-new(page){animation:enter .34s .08s cubic-bezier(.2,.7,.2,1) both}
+  ::view-transition-group(nav-mark){animation-duration:.35s;z-index:2}
+  ::view-transition-group(*){animation-timing-function:cubic-bezier(.3,.7,.2,1)}
+
+  .trunk img{animation:hop .45s cubic-bezier(.3,1.5,.5,1) both}
+  .trunk::after{animation:grow-down .2s .2s ease-out both;transform-origin:top}
+  .branches::before{animation:spread .35s .3s ease-out both}
+  .branch h3{animation:reveal .3s .5s ease-out both}
+  .tree li{animation:reveal .3s calc(.5s + var(--depth) * .12s) ease-out both}
+
+  .qcard{animation:enter .35s cubic-bezier(.2,.7,.2,1) both}
+  .choice{animation:enter .3s calc(var(--i) * .06s) ease-out backwards}
+  .choice.wrong{animation:shake .35s}
+  .ring{animation:fill-ring .9s ease-out}
+  .cmds code{animation:wipe .45s calc(var(--i) * .07s) steps(24,end) backwards}
+
+  /* The line between install steps draws as you reach it. */
+  @supports (animation-timeline:view()){
+    .steps li:not(:last-child)::after{transform-origin:top;animation:grow-down linear both;animation-timeline:view();animation-range:entry 40% cover 55%}
+  }
+}
+/* The sliding and resizing set outside the block above stops here. */
+@media (prefers-reduced-motion:reduce){
+  dialog,dialog::backdrop,details::details-content,a.node,.choice,.progress span{transition:none}
+  dialog{scale:1}
+  a.node:hover,.choice:hover:not([aria-disabled]){translate:none}
+  .distro.flash{animation:none;outline:4px solid var(--accent)}
+}
+@keyframes leave{to{opacity:0;translate:0 -8px}}
+@keyframes enter{from{opacity:0;translate:0 16px}}
+@keyframes hop{from{opacity:0;translate:0 24px;scale:.7}}
+@keyframes grow-down{from{scale:1 0}}
+@keyframes spread{from{scale:0 1}}
+@keyframes reveal{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(-12px)}}
+@keyframes shake{25%{translate:-7px 0}75%{translate:7px 0}}
+@keyframes fill-ring{from{--fill:0}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}}
+
 @media (max-width:900px){
-  .branches{grid-template-columns:1fr 1fr;border-top:0;gap:1.5rem 0}
+  .branches{grid-template-columns:1fr 1fr;gap:1.5rem 0}
+  .branches::before{display:none}
   .split,.desks figure{grid-template-columns:minmax(0,1fr)}
   .portrait{max-width:360px}
   .top{flex-wrap:wrap;gap:.3rem}.top nav{margin-left:0;width:100%}

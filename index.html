@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find your Linux</title>
+<meta name="claude:search" content="A beginner's guide to Linux and its distributions such as Debian, Ubuntu, Mint, Fedora and Arch. Explore a distro family tree, browse screenshots, answer a short quiz to choose a distro, compare package manager commands and follow install steps.">
+<link rel="icon" href="img/tux.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#basics">Skip to the guide</a>
+<header class="top">
+  <a class="brand" href="#start"><img src="img/tux.webp" alt="" width="26" height="31">Find your Linux</a>
+  <nav aria-label="Sections">
+    <a href="#basics">What it is</a><a href="#families">Families</a><a href="#distros">Distros</a><a href="#choose">Choose one</a><a href="#desktops">Desktops</a><a href="#commands">Commands</a><a href="#install">Install</a><a href="#words">Glossary</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="start">
+  <div class="intro">
+    <h1>One kernel, hundreds of Linux systems</h1>
+    <p>Debian, Fedora, Arch and the rest share the same core. What differs is how they are put together, updated and looked after. Pick any name in the tree to meet it.</p>
+    <p class="actions"><a class="btn" href="#choose">Help me choose a distro</a> <a href="#basics">Start with the basics</a></p>
+  </div>
+  <div class="tree">
+    <div class="trunk"><img src="img/tux.webp" alt="Tux, the penguin mascot of Linux" width="90" height="107"><span>Linux kernel, 1991</span></div>
+    <div class="branches"><div class="branch f-deb"><h3>Debian</h3><ul><li><button type="button" class="node" data-go="debian">Debian</button><ul><li><button type="button" class="node" data-go="ubuntu">Ubuntu</button><ul><li><button type="button" class="node" data-go="mint">Linux Mint</button></li><li><button type="button" class="node" data-go="popos">Pop!_OS</button></li><li><button type="button" class="node" data-go="zorin">Zorin OS</button></li><li><button type="button" class="node" data-go="elementary">elementary OS</button></li></ul></li><li><button type="button" class="node" data-go="mx">MX Linux</button></li><li><button type="button" class="node" data-go="kali">Kali Linux</button></li></ul></li></ul></div><div class="branch f-rh"><h3>Red Hat</h3><ul><li><button type="button" class="node" data-go="fedora">Fedora</button><ul><li><span class="node ghost">Red Hat Enterprise Linux</span><ul><li><button type="button" class="node" data-go="rocky">Rocky Linux</button></li></ul></li></ul></li></ul></div><div class="branch f-arch"><h3>Arch</h3><ul><li><button type="button" class="node" data-go="arch">Arch Linux</button><ul><li><button type="button" class="node" data-go="endeavour">EndeavourOS</button></li><li><button type="button" class="node" data-go="manjaro">Manjaro</button></li><li><button type="button" class="node" data-go="cachyos">CachyOS</button></li></ul></li></ul></div><div class="branch f-suse"><h3>SUSE</h3><ul><li><button type="button" class="node" data-go="opensuse">openSUSE</button></li></ul></div><div class="branch f-ind"><h3>Independent</h3><ul><li><button type="button" class="node" data-go="gentoo">Gentoo</button></li><li><button type="button" class="node" data-go="nixos">NixOS</button></li><li><button type="button" class="node" data-go="alpine">Alpine Linux</button></li></ul></div></div>
+  </div>
+</section>
+
+<section id="basics">
+  <h2>What Linux actually is</h2>
+  <div class="split">
+    <div>
+      <p>Strictly, <strong>Linux is a kernel</strong>: the program that talks to your processor, memory, disks and devices, and shares them between other programs.</p>
+      <p>A kernel alone is not much use. A <strong>distribution</strong> (distro) bundles it with tools, an installer, a way to add software and usually a desktop. That bundle is what you download.</p>
+      <ol class="layers" aria-label="The layers of a Linux system, from what you see down to the hardware">
+        <li><b>Your apps</b> Firefox, LibreOffice, games</li>
+        <li><b>Desktop environment</b> GNOME, KDE Plasma, Cinnamon, Xfce</li>
+        <li><b>System tools and package manager</b> shell, GNU utilities, apt or dnf</li>
+        <li class="core"><b>Linux kernel</b> drivers, memory, processes</li>
+        <li class="hw"><b>Your computer</b> the hardware</li>
+      </ol>
+      <p>Linux is free and open source: anyone may use, study, change and share it. It runs most web servers, every machine on the TOP500 supercomputer list, and sits underneath Android and the Steam Deck.</p>
+    </div>
+    <figure class="portrait">
+      <img src="img/torvalds.webp" alt="Linus Torvalds smiling" width="640" height="800" loading="lazy">
+      <figcaption>Linus Torvalds started Linux as a student in Helsinki in 1991 and still leads kernel development. Pictured in 2014.</figcaption>
+    </figure>
+  </div>
+  <p class="note">You may see the name <strong>GNU/Linux</strong>. The GNU project, begun in 1983, wrote many of the core tools that most distros pair with the kernel.</p>
+</section>
+
+<section id="families">
+  <h2>The main families</h2>
+  <p class="lead">Distros that share a parent usually share a package format and commands, so what you learn on one carries to its relatives.</p>
+  <div class="families">
+    <div class="family f-deb"><h3>Debian</h3><p>The largest family, home of Ubuntu and Mint. Software arrives as <code>.deb</code> packages, managed with <code>apt</code>. Releases favour stability, and beginner guides are everywhere.</p></div>
+    <div class="family f-rh"><h3>Red Hat and Fedora</h3><p>Fedora tries new technology first. Red Hat Enterprise Linux builds on it for businesses, and Rocky and AlmaLinux follow Red Hat. Uses <code>.rpm</code> packages and <code>dnf</code>.</p></div>
+    <div class="family f-arch"><h3>Arch</h3><p>Rolling updates, so you always have recent software without version upgrades. Uses <code>pacman</code>, plus the community-run Arch User Repository (AUR).</p></div>
+    <div class="family f-suse"><h3>SUSE</h3><p>openSUSE offers a rolling edition (Tumbleweed) and a steady one (Leap), alongside SUSE's business products. Uses <code>.rpm</code> packages and <code>zypper</code>.</p></div>
+    <div class="family f-ind"><h3>Independents</h3><p>Gentoo, NixOS, Alpine, Void and Slackware (the oldest distro still maintained) each do things their own way.</p></div>
+  </div>
+  <h3 class="sub">How updates arrive</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Style</th><th>What happens</th><th>Suits you if</th><th>Examples</th></tr></thead>
+    <tbody>
+      <tr><th>Long-term support</th><td>One version gets fixes for years</td><td>You dislike change</td><td>Ubuntu LTS, Mint, Rocky</td></tr>
+      <tr><th>Regular releases</th><td>A new version every few months to two years</td><td>You want a balance</td><td>Fedora, Debian, Ubuntu</td></tr>
+      <tr><th>Rolling</th><td>Small updates all the time, no big upgrade</td><td>You want the newest software and can fix a hiccup</td><td>Arch, Tumbleweed, Gentoo</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="distros">
+  <h2>Meet the distros</h2>
+  <p class="lead">Select a screenshot to see it larger. Looks can be changed on almost any distro, so judge the updates and community as much as the picture.</p>
+  <div class="filters">
+    <div class="chips" role="group" aria-label="Filter by family">
+      <button type="button" data-f="all" aria-pressed="true">All families</button>
+      <button type="button" data-f="deb" aria-pressed="false">Debian</button>
+      <button type="button" data-f="rh" aria-pressed="false">Red Hat</button>
+      <button type="button" data-f="arch" aria-pressed="false">Arch</button>
+      <button type="button" data-f="suse" aria-pressed="false">SUSE</button>
+      <button type="button" data-f="ind" aria-pressed="false">Independent</button>
+    </div>
+    <label class="check"><input type="checkbox" id="easy"> Only beginner friendly</label>
+    <label class="search">Search <input type="search" id="q" placeholder="gaming, server, old laptop"></label>
+  </div>
+  <p id="count" role="status"></p>
+  <div class="grid">
+<article class="distro f-deb" id="d-mint" data-fam="deb" data-level="1" tabindex="-1">
+<button type="button" class="shot" data-full="img/mint.webp" data-cap="Linux Mint 22.3 with the Cinnamon desktop" aria-label="Enlarge screenshot of Linux Mint"><img src="img/mint-sm.webp" width="640" height="360" loading="lazy" alt="Linux Mint 22.3 with the Cinnamon desktop"></button>
+<div class="body"><h3>Linux Mint</h3>
+<p class="tags"><span class="fam">Debian</span> <span>Beginner friendly</span></p>
+<p>A calm, familiar desktop with a taskbar and start menu. Most things work right after installing.</p>
+<p><strong>Good for:</strong> Your first Linux, and anyone coming from Windows.</p>
+<p><strong>Watch out:</strong> Very new hardware can need a newer kernel.</p>
+<details><summary>Technical details</summary><dl>
+<dt>Built on</dt><dd>Ubuntu LTS (a Debian edition, LMDE, also exists)</dd><dt>Updates</dt><dd>Fixed releases, long support</dd><dt>Packages</dt><dd>apt</dd><dt>Desktop</dt><dd>Cinnamon</dd></dl></details>
+<p class="shotcap">Pictured: Linux Mint 22.3 with the Cinnamon desktop. <a href="https://linuxmint.com" target="_blank" rel="noopener">Visit the Linux Mint website</a></p></div></article>
+<article class="distro f-deb" id="d-ubuntu" data-fam="deb" data-level="1" tabindex="-1">
+<button type="button" class="shot" data-full="img/ubuntu.webp" data-cap="Ubuntu 26.04 LTS" aria-label="Enlarge screenshot of Ubuntu"><img src="img/ubuntu-sm.webp" width="640" height="360" loading="lazy" alt="Ubuntu 26.04 LTS"></button>
+<div class="body"><h3>Ubuntu</h3>
+<p class="tags"><span class="fam">Debian</span> <span>Beginner friendly</span></p>
+<p>The best-known desktop distro. Companies that support Linux usually test on it, and most online guides assume it.</p>
+<p><strong>Good for:</strong> Beginners, students, developers and servers.</p>
+<p><strong>Watch out:</strong> It pushes Snap packages, which some people dislike.</p>
+<details><summary>Technical details</summary><dl>
+<dt>Built on</dt><dd>Debian</dd><dt>Updates</dt><dd>Every 6 months, with a long-term (LTS) release every 2 years</dd><dt>Packages</dt><dd>apt and snap</dd><dt>Desktop</dt><dd>GNOME</dd></dl></details>
+<p class="shotcap">Pictured: Ubuntu 26.04 LTS. <a href="https://ubuntu.com/download" target="_blank" rel="noopener">Visit the Ubuntu website</a></p></div></article>
+<article class="distro f-deb" id="d-popos" data-fam="deb" data-level="1" tabindex="-1">
+<button type="button" class="shot" data-full="img/popos.webp" data-cap="Pop!_OS 24.04 LTS" aria-label="Enlarge screenshot of Pop!_OS"><img src="img/popos-sm.webp" width="640" height="360" loading="lazy" alt="Pop!_OS 24.04 LTS"></button>
+<div class="body"><h3>Pop!_OS</h3>
+<p class="tags"><span class="fam">Debian</span> <span>Beginner friendly</span></p>
+<p>Made by the computer maker System76. It has strong window tiling and a download made for NVIDIA graphics.</p>
+<p><strong>Good for:</strong> Developers and people with NVIDIA cards.</p>
+<p><strong>Watch out:</strong> COSMIC is a young desktop and still maturing.</p>
+<details><summary>Technical details</summary><dl>
+<dt>Built on</dt><dd>Ubuntu LTS</dd><dt>Updates</dt><dd>Fixed releases</dd><dt>Packages</dt><dd>apt and Flatpak</dd><dt>Desktop</dt><dd>COSMIC</dd></dl></details>
+<p class="shotcap">Pictured: Pop!_OS 24.04 LTS. <a href="https://system76.com/pop" target="_blank" rel="noopener">Visit the Pop!_OS website</a></p></div></article>
+<article class="distro f-deb" id="d-zorin" data-fam="deb" data-level="1" tabindex="-1">
+<button type="button" class="shot" data-full="img/zorin.webp" data-cap="Zorin OS 17.3" aria-label="Enlarge screenshot of Zorin OS"><img src="img/zorin-sm.webp" width="640" height="360" loading="lazy" alt="Zorin OS 17.3"></button>
+<div class="body"><h3>Zorin OS</h3>
+<p class="tags"><span class="fam">Debian</span> <span>Beginner friendly</span></p>
+<p>Designed to feel comfortable to Windows users, with layouts you can switch in a few clicks.</p>
+<p><strong>Good for:</strong> Moving a family PC away from Windows.</p>
+<p><strong>Watch out:</strong> It follows Ubuntu LTS, so apps from its main repositories are older.</p>
+<details><summary>Technical details</summary><dl>
+<dt>Built on</dt><dd>Ubuntu LTS</dd><dt>Updates</dt><dd>Fixed releases</dd><dt>Packages</dt><dd>apt and Flatpak</dd><dt>Desktop</dt><dd>Customised GNOME and Xfce</dd></dl></details>
+<p class="shotcap">Pictured: Zorin OS 17.3. <a href="https://zorin.com/os" target="_blank" rel="noopener">Visit the Zorin OS website</a></p></div></article>
+<article class="distro f-deb" id="d-elementary" data-fam="deb" data-level="1" tabindex="-1">
+<button type="button" class="shot" data-full="img/elementary.webp" data-cap="elementary OS 8" aria-label="Enlarge screenshot of elementary OS"><img src="img/elementary-sm.webp" width="640" height="360" loading="lazy" alt="elementary OS 8"></button>
+<div class="body"><h3>elementary OS</h3>
+<p class="tags"><span class="fam">Debian</span> <span>Beginner friendly</span></p>
+<p>A tidy, consistent design with a dock at the bottom, much like macOS.</p>
+<p><strong>Good for:</strong> People who like a simple Mac-style layout.</p>
+<p><strong>Watch out:</strong> Fewer settings to tweak than most desktops.</p>
+<details><summary>Technical details</summary><dl>
+<dt>Built on</dt><dd>Ubuntu LTS</dd><dt>Updates</dt><dd>Fixed releases</dd><dt>Packages</dt><dd>apt and Flatpak</dd><dt>Desktop</dt><dd>Pantheon</dd></dl></details>
+<p class="shotcap">Pictured: elementary OS 8. <a href="https://elementary.io" target="_blank" rel="noopener">Visit the elementary OS website</a></p></div></article>
+<article class="distro f-deb" id="d-debian" data-fam="deb" data-level="2" tabindex="-1">
+<button type="button" class="shot" data-full="img/debian.webp" data-cap="Debian 13 with GNOME" aria-label="Enlarge screenshot of Debian"><img src="img/debian-sm.webp" width="640" height="360" loading="lazy" alt="Debian 13 with GNOME"></button>
+<div class="body"><h3>Debian</h3>
+<p class="tags"><span class="fam">Debian</span> <span>Some experience helps</span></p>
+<p>Run entirely by volunteers and famous for being dependable. Ubuntu and many others are built on it.</p>
+<p><strong>Good for:</strong> Servers and machines that should simply keep working.</p>
+<p><strong>Watch out:</strong> Software in the stable release is deliberately older.</p>
+<details><summary>Technical details</summary><dl>
+<dt>Built on</dt><dd>Independent, started in 1993</dd><dt>Updates</dt><dd>A stable release about every 2 years</dd><dt>Packages</dt><dd>apt</dd><dt>Desktop</dt><dd>Your choice at install</dd></dl></details>
+<p class="shotcap">Pictured: Debian 13 with GNOME. <a href="https://www.debian.org" target="_blank" rel="noopener">Visit the Debian website</a></p></div></article>
+<article class="distro f-deb" id="d-mx" data-fam="deb" data-level="1" tabindex="-1">
+<button type="button" class="shot" data-full="img/mx.webp" data-cap="MX Linux 21, an earlier release" aria-label="Enlarge screenshot of MX Linux"><img src="img/mx-sm.webp" width="640" height="360" loading="lazy" alt="MX Linux 21, an earlier release"></button>
+<div class="body"><h3>MX Linux</h3>
+<p class="tags"><span class="fam">Debian</span> <span>Beginner friendly</span></p>
+<p>Light on memory and comes with its own handy set of maintenance tools.</p>
+<p><strong>Good for:</strong> Reviving an older laptop.</p>
+<p><strong>Watch out:</strong> It looks more practical than polished.</p>
+<details><summary>Technical details</summary><dl>
+<dt>Built on</dt><dd>Debian stable</dd><dt>Updates</dt><dd>Fixed releases</dd><dt>Packages</dt><dd>apt</dd><dt>Desktop</dt><dd>Xfce (also KDE and Fluxbox)</dd></dl></details>
+<p class="shotcap">Pictured: MX Linux 21, an earlier release. <a href="https://mxlinux.org" target="_blank" rel="noopener">Visit the MX Linux website</a></p></div></article>
+<article class="distro f-deb" id="d-kali" data-fam="deb" data-level="3" tabindex="-1">
+<button type="button" class="shot" data-full="img/kali.webp" data-cap="Kali Linux 2021.2, an earlier release" aria-label="Enlarge screenshot of Kali Linux"><img src="img/kali-sm.webp" width="640" height="360" loading="lazy" alt="Kali Linux 2021.2, an earlier release"></button>
+<div class="body"><h3>Kali Linux</h3>
+<p class="tags"><span class="fam">Debian</span> <span>For enthusiasts</span></p>
+<p>A toolbox for security professionals, with hundreds of testing programs ready to use.</p>
+<p><strong>Good for:</strong> Learning and practising authorised security testing.</p>
+<p><strong>Watch out:</strong> Not meant as an everyday desktop or a first distro.</p>
+<details><summary>Technical details</summary><dl>
+<dt>Built on</dt><dd>Debian testing</dd><dt>Updates</dt><dd>Rolling</dd><dt>Packages</dt><dd>apt</dd><dt>Desktop</dt><dd>Xfce</dd></dl></details>
+<p class="shotcap">Pictured: Kali Linux 2021.2, an earlier release. <a href="https://www.kali.org" target="_blank" rel="noopener">Visit the Kali Linux website</a></p></div></article>
+<article class="distro f-rh" id="d-fedora" data-fam="rh" data-level="1" tabindex="-1">
+<button type="button" class="shot" data-full="img/fedora.webp" data-cap="Fedora Workstation 42" aria-label="Enlarge screenshot of Fedora"><img src="img/fedora-sm.webp" width="640" height="360" loading="lazy" alt="Fedora Workstation 42"></button>
+<div class="body"><h3>Fedora</h3>
+<p class="tags"><span class="fam">Red Hat</span> <span>Beginner friendly</span></p>
+<p>Brings new Linux technology early while staying polished. It feeds into Red Hat Enterprise Linux.</p>
+<p><strong>Good for:</strong> Developers and anyone who wants recent software.</p>
+<p><strong>Watch out:</strong> You upgrade often, and some media codecs need an extra repository.</p>
+<details><summary>Technical details</summary><dl>
+<dt>Built on</dt><dd>Independent, sponsored by Red Hat</dd><dt>Updates</dt><dd>Every 6 months, each supported for about 13 months</dd><dt>Packages</dt><dd>dnf</dd><dt>Desktop</dt><dd>GNOME (KDE edition too)</dd></dl></details>
+<p class="shotcap">Pictured: Fedora Workstation 42. <a href="https://fedoraproject.org" target="_blank" rel="noopener">Visit the Fedora website</a></p></div></article>
+<article class="distro f-rh" id="d-rocky" data-fam="rh" data-level="2" tabindex="-1">
+<button type="button" class="shot" data-full="img/rocky.webp" data-cap="Rocky Linux 10" aria-label="Enlarge screenshot of Rocky Linux"><img src="img/rocky-sm.webp" width="640" height="360" loading="lazy" alt="Rocky Linux 10"></button>
+<div class="body"><h3>Rocky Linux</h3>
+<p class="tags"><span class="fam">Red Hat</span> <span>Some experience helps</span></p>
+<p>A free rebuild that aims to be compatible with Red Hat Enterprise Linux. AlmaLinux fills a similar role.</p>
+<p><strong>Good for:</strong> Servers and learning job-ready administration.</p>
+<p><strong>Watch out:</strong> Built for stability, so the desktop feels conservative.</p>
+<details><summary>Technical details</summary><dl>
+<dt>Built on</dt><dd>Red Hat Enterprise Linux</dd><dt>Updates</dt><dd>Major releases every few years, long support</dd><dt>Packages</dt><dd>dnf</dd><dt>Desktop</dt><dd>GNOME</dd></dl></details>
+<p class="shotcap">Pictured: Rocky Linux 10. <a href="https://rockylinux.org" target="_blank" rel="noopener">Visit the Rocky Linux website</a></p></div></article>
+<article class="distro f-arch" id="d-arch" data-fam="arch" data-level="3" tabindex="-1">
+<button type="button" class="shot" data-full="img/arch.webp" data-cap="Arch Linux with KDE Plasma" aria-label="Enlarge screenshot of Arch Linux"><img src="img/arch-sm.webp" width="640" height="360" loading="lazy" alt="Arch Linux with KDE Plasma"></button>
+<div class="body"><h3>Arch Linux</h3>
+<p class="tags"><span class="fam">Arch</span> <span>For enthusiasts</span></p>
+<p>You start from a minimal system and choose every part yourself. Its wiki is excellent, even if you use another distro.</p>
+<p><strong>Good for:</strong> Learning how Linux fits together.</p>
+<p><strong>Watch out:</strong> You maintain it. Read the news before big updates.</p>
+<details><summary>Technical details</summary><dl>
+<dt>Built on</dt><dd>Independent, started in 2002</dd><dt>Updates</dt><dd>Rolling</dd><dt>Packages</dt><dd>pacman</dd><dt>Desktop</dt><dd>None until you add one</dd></dl></details>
+<p class="shotcap">Pictured: Arch Linux with KDE Plasma. <a href="https://archlinux.org" target="_blank" rel="noopener">Visit the Arch Linux website</a></p></div></article>
+<article class="distro f-arch" id="d-endeavour" data-fam="arch" data-level="2" tabindex="-1">
+<button type="button" class="shot" data-full="img/endeavour.webp" data-cap="EndeavourOS Titan" aria-label="Enlarge screenshot of EndeavourOS"><img src="img/endeavour-sm.webp" width="640" height="360" loading="lazy" alt="EndeavourOS Titan"></button>
+<div class="body"><h3>EndeavourOS</h3>
+<p class="tags"><span class="fam">Arch</span> <span>Some experience helps</span></p>
+<p>Close to plain Arch, with a friendly installer and a helpful community.</p>
+<p><strong>Good for:</strong> Wanting Arch without building it by hand.</p>
+<p><strong>Watch out:</strong> You still need to be comfortable in a terminal.</p>
+<details><summary>Technical details</summary><dl>
+<dt>Built on</dt><dd>Arch</dd><dt>Updates</dt><dd>Rolling</dd><dt>Packages</dt><dd>pacman</dd><dt>Desktop</dt><dd>KDE Plasma and others</dd></dl></details>
+<p class="shotcap">Pictured: EndeavourOS Titan. <a href="https://endeavouros.com" target="_blank" rel="noopener">Visit the EndeavourOS website</a></p></div></article>
+<article class="distro f-arch" id="d-manjaro" data-fam="arch" data-level="2" tabindex="-1">
+<button type="button" class="shot" data-full="img/manjaro.webp" data-cap="Manjaro with Xfce" aria-label="Enlarge screenshot of Manjaro"><img src="img/manjaro-sm.webp" width="640" height="360" loading="lazy" alt="Manjaro with Xfce"></button>
+<div class="body"><h3>Manjaro</h3>
+<p class="tags"><span class="fam">Arch</span> <span>Some experience helps</span></p>
+<p>An Arch-based system with graphical tools for drivers and kernels.</p>
+<p><strong>Good for:</strong> Rolling updates with more hand-holding.</p>
+<p><strong>Watch out:</strong> The delay can clash with community (AUR) packages.</p>
+<details><summary>Technical details</summary><dl>
+<dt>Built on</dt><dd>Arch</dd><dt>Updates</dt><dd>Rolling, with updates held back briefly for testing</dd><dt>Packages</dt><dd>pacman</dd><dt>Desktop</dt><dd>Xfce, KDE or GNOME</dd></dl></details>
+<p class="shotcap">Pictured: Manjaro with Xfce. <a href="https://manjaro.org" target="_blank" rel="noopener">Visit the Manjaro website</a></p></div></article>
+<article class="distro f-arch" id="d-cachyos" data-fam="arch" data-level="2" tabindex="-1">
+<button type="button" class="shot" data-full="img/cachyos.webp" data-cap="CachyOS, GNOME edition" aria-label="Enlarge screenshot of CachyOS"><img src="img/cachyos-sm.webp" width="640" height="360" loading="lazy" alt="CachyOS, GNOME edition"></button>
+<div class="body"><h3>CachyOS</h3>
+<p class="tags"><span class="fam">Arch</span> <span>Some experience helps</span></p>
+<p>Arch tuned for speed, with optimised packages and kernels. Popular with people who play games.</p>
+<p><strong>Good for:</strong> Gaming and getting the most from newer hardware.</p>
+<p><strong>Watch out:</strong> Moves quickly, so expect to troubleshoot sometimes.</p>
+<details><summary>Technical details</summary><dl>
+<dt>Built on</dt><dd>Arch</dd><dt>Updates</dt><dd>Rolling</dd><dt>Packages</dt><dd>pacman</dd><dt>Desktop</dt><dd>KDE Plasma, GNOME and others</dd></dl></details>
+<p class="shotcap">Pictured: CachyOS, GNOME edition. <a href="https://cachyos.org" target="_blank" rel="noopener">Visit the CachyOS website</a></p></div></article>
+<article class="distro f-suse" id="d-opensuse" data-fam="suse" data-level="2" tabindex="-1">
+<button type="button" class="shot" data-full="img/opensuse.webp" data-cap="openSUSE with KDE Plasma 6" aria-label="Enlarge screenshot of openSUSE"><img src="img/opensuse-sm.webp" width="640" height="360" loading="lazy" alt="openSUSE with KDE Plasma 6"></button>
+<div class="body"><h3>openSUSE</h3>
+<p class="tags"><span class="fam">SUSE</span> <span>Some experience helps</span></p>
+<p>Two flavours of one system, with automatic snapshots on its default setup so you can undo a bad update.</p>
+<p><strong>Good for:</strong> Anyone who wants a safety net with KDE.</p>
+<p><strong>Watch out:</strong> A smaller community means fewer guides.</p>
+<details><summary>Technical details</summary><dl>
+<dt>Built on</dt><dd>Independent, linked to SUSE</dd><dt>Updates</dt><dd>Leap is fixed. Tumbleweed is rolling.</dd><dt>Packages</dt><dd>zypper</dd><dt>Desktop</dt><dd>KDE Plasma, GNOME and others</dd></dl></details>
+<p class="shotcap">Pictured: openSUSE with KDE Plasma 6. <a href="https://www.opensuse.org" target="_blank" rel="noopener">Visit the openSUSE website</a></p></div></article>
+<article class="distro f-ind" id="d-gentoo" data-fam="ind" data-level="3" tabindex="-1">
+<button type="button" class="shot" data-full="img/gentoo.webp" data-cap="Gentoo live system with KDE Plasma" aria-label="Enlarge screenshot of Gentoo"><img src="img/gentoo-sm.webp" width="640" height="360" loading="lazy" alt="Gentoo live system with KDE Plasma"></button>
+<div class="body"><h3>Gentoo</h3>
+<p class="tags"><span class="fam">Independent</span> <span>For enthusiasts</span></p>
+<p>You can compile your software from source and decide which features it includes. Ready-made binary packages exist too.</p>
+<p><strong>Good for:</strong> Deep control and learning how software is built.</p>
+<p><strong>Watch out:</strong> Installing and compiling takes real time.</p>
+<details><summary>Technical details</summary><dl>
+<dt>Built on</dt><dd>Independent</dd><dt>Updates</dt><dd>Rolling</dd><dt>Packages</dt><dd>Portage (emerge)</dd><dt>Desktop</dt><dd>Your choice</dd></dl></details>
+<p class="shotcap">Pictured: Gentoo live system with KDE Plasma. <a href="https://www.gentoo.org" target="_blank" rel="noopener">Visit the Gentoo website</a></p></div></article>
+<article class="distro f-ind" id="d-nixos" data-fam="ind" data-level="3" tabindex="-1">
+<button type="button" class="shot" data-full="img/nixos.webp" data-cap="NixOS 21.11 with GNOME, an earlier release" aria-label="Enlarge screenshot of NixOS"><img src="img/nixos-sm.webp" width="640" height="360" loading="lazy" alt="NixOS 21.11 with GNOME, an earlier release"></button>
+<div class="body"><h3>NixOS</h3>
+<p class="tags"><span class="fam">Independent</span> <span>For enthusiasts</span></p>
+<p>You describe the whole system in configuration files. If a change breaks something, boot the previous version.</p>
+<p><strong>Good for:</strong> Reproducible setups across several machines.</p>
+<p><strong>Watch out:</strong> It works differently from other distros, including the guides.</p>
+<details><summary>Technical details</summary><dl>
+<dt>Built on</dt><dd>Independent</dd><dt>Updates</dt><dd>Releases twice a year, or a rolling unstable channel</dd><dt>Packages</dt><dd>Nix</dd><dt>Desktop</dt><dd>GNOME, KDE and others</dd></dl></details>
+<p class="shotcap">Pictured: NixOS 21.11 with GNOME, an earlier release. <a href="https://nixos.org" target="_blank" rel="noopener">Visit the NixOS website</a></p></div></article>
+<article class="distro f-ind" id="d-alpine" data-fam="ind" data-level="3" tabindex="-1">
+<button type="button" class="shot" data-full="img/alpine.webp" data-cap="Alpine Linux 3.19 with Xfce" aria-label="Enlarge screenshot of Alpine Linux"><img src="img/alpine-sm.webp" width="640" height="360" loading="lazy" alt="Alpine Linux 3.19 with Xfce"></button>
+<div class="body"><h3>Alpine Linux</h3>
+<p class="tags"><span class="fam">Independent</span> <span>For enthusiasts</span></p>
+<p>Tiny and security-minded. You will often meet it inside software containers.</p>
+<p><strong>Good for:</strong> Containers, routers and small servers.</p>
+<p><strong>Watch out:</strong> It uses musl instead of glibc, so some programs will not run unchanged.</p>
+<details><summary>Technical details</summary><dl>
+<dt>Built on</dt><dd>Independent</dd><dt>Updates</dt><dd>Releases twice a year</dd><dt>Packages</dt><dd>apk</dd><dt>Desktop</dt><dd>None by default</dd></dl></details>
+<p class="shotcap">Pictured: Alpine Linux 3.19 with Xfce. <a href="https://alpinelinux.org" target="_blank" rel="noopener">Visit the Alpine Linux website</a></p></div></article>
+  </div>
+</section>
+
+<section id="choose">
+  <h2>Choose your distro</h2>
+  <p class="lead">Answer four questions. You get three suggestions and the reason for each.</p>
+  <form id="quiz">
+    <fieldset><legend>How much Linux have you used?</legend>
+      <label><input type="radio" name="exp" value="new" checked> None yet</label>
+      <label><input type="radio" name="exp" value="some"> A little, and a terminal is fine</label>
+      <label><input type="radio" name="exp" value="lots"> Plenty, I like tinkering</label>
+    </fieldset>
+    <fieldset><legend>What matters most?</legend>
+      <label><input type="radio" name="goal" value="easy" checked> It should just work</label>
+      <label><input type="radio" name="goal" value="new"> Newest software and gaming</label>
+      <label><input type="radio" name="goal" value="stable"> Rock-solid, rarely changing</label>
+      <label><input type="radio" name="goal" value="learn"> Learning how it works</label>
+      <label><input type="radio" name="goal" value="server"> Running a server</label>
+    </fieldset>
+    <fieldset><legend>What computer is it for?</legend>
+      <label><input type="radio" name="pc" value="recent" checked> From the last several years</label>
+      <label><input type="radio" name="pc" value="old"> Old or slow</label>
+      <label><input type="radio" name="pc" value="nvidia"> Has an NVIDIA graphics card</label>
+    </fieldset>
+    <fieldset><legend>Which layout feels like home?</legend>
+      <label><input type="radio" name="look" value="win" checked> Windows</label>
+      <label><input type="radio" name="look" value="mac"> macOS</label>
+      <label><input type="radio" name="look" value="any"> No preference</label>
+    </fieldset>
+  </form>
+  <div id="result" aria-live="polite"></div>
+  <h3 class="sub">Five checks before you commit</h3>
+  <ul class="checks">
+    <li><b>Hardware.</b> Try a live USB first and test Wi-Fi, sound, sleep and your screen.</li>
+    <li><b>Apps.</b> List what you cannot live without. Some Windows programs, including recent Adobe apps, do not run natively.</li>
+    <li><b>Games.</b> Many run through Steam and Proton, but some anti-cheat systems block Linux. Check ProtonDB.</li>
+    <li><b>Help.</b> A large community means your error message has probably been answered already.</li>
+    <li><b>Maintenance.</b> Be honest about how often you want to update and fix things.</li>
+  </ul>
+</section>
+
+<section id="desktops">
+  <h2>Desktop environments</h2>
+  <p class="lead">The desktop decides how Linux looks and behaves. Most distros offer several, so you can choose it separately from the distro.</p>
+  <div class="desks">
+    <figure><img src="img/gnome.webp" alt="GNOME desktop with the quick settings menu open" width="1280" height="720" loading="lazy"><figcaption><h3>GNOME</h3><p>Clean and keyboard friendly, with an overview of open windows in place of a taskbar. Default on Ubuntu and Fedora.</p><img class="detail" src="img/gnome-detail.webp" alt="Close-up of GNOME quick settings" width="720" height="405" loading="lazy"><span>Close-up: quick settings (GNOME 43)</span></figcaption></figure>
+    <figure><img src="img/plasma.webp" alt="KDE Plasma desktop with several windows" width="1280" height="720" loading="lazy"><figcaption><h3>KDE Plasma</h3><p>Familiar to Windows users and hugely customisable. Used on the Steam Deck's desktop mode.</p><img class="detail" src="img/plasma-detail.webp" alt="Close-up of KDE Plasma system information window" width="640" height="360" loading="lazy"><span>Close-up: windows and panel (Plasma 6.6)</span></figcaption></figure>
+    <figure><img src="img/xfce.webp" alt="Xfce desktop with a file manager and terminal" width="1280" height="720" loading="lazy"><figcaption><h3>Xfce</h3><p>Small, quick and traditional. A good fit for older computers.</p><img class="detail" src="img/xfce-detail.webp" alt="Close-up of Xfce file manager" width="720" height="405" loading="lazy"><span>Close-up: file manager (Xfce 4.20)</span></figcaption></figure>
+    <figure><img src="img/mint.webp" alt="Linux Mint Cinnamon desktop with the menu open" width="1280" height="720" loading="lazy"><figcaption><h3>Cinnamon</h3><p>Made by the Mint team. A start menu, taskbar and tray, right where you expect them.</p><img class="detail" src="img/mint-detail.webp" alt="Close-up of the Cinnamon application menu" width="640" height="360" loading="lazy"><span>Close-up: application menu</span></figcaption></figure>
+  </div>
+</section>
+
+<section id="commands">
+  <h2>Installing software, family by family</h2>
+  <p class="lead">Linux gets software from trusted repositories, much like an app store. Graphical software centres work too. These are the terminal versions.</p>
+  <div class="chips" role="group" aria-label="Package manager">
+    <button type="button" data-pm="apt" aria-pressed="true">Debian, Ubuntu, Mint</button>
+    <button type="button" data-pm="dnf" aria-pressed="false">Fedora, Rocky</button>
+    <button type="button" data-pm="pacman" aria-pressed="false">Arch family</button>
+    <button type="button" data-pm="zypper" aria-pressed="false">openSUSE</button>
+    <button type="button" data-pm="apk" aria-pressed="false">Alpine</button>
+  </div>
+  <dl class="cmds" id="cmds"></dl>
+  <p class="note"><code>sudo</code> runs a command as the administrator. Read what a command does before pasting it, especially if it came from a stranger. Flatpak, Snap and AppImage are formats that work across many distros.</p>
+  <h3 class="sub">Commands that work almost everywhere</h3>
+  <div class="tablewrap"><table>
+    <tbody>
+      <tr><th><code>pwd</code></th><td>Show which folder you are in</td></tr>
+      <tr><th><code>ls</code></th><td>List what is in a folder</td></tr>
+      <tr><th><code>cd Documents</code></th><td>Move into a folder</td></tr>
+      <tr><th><code>mkdir photos</code></th><td>Make a new folder</td></tr>
+      <tr><th><code>cp a.txt b.txt</code></th><td>Copy a file</td></tr>
+      <tr><th><code>mv a.txt old/</code></th><td>Move or rename a file</td></tr>
+      <tr><th><code>man ls</code></th><td>Read the manual for a command (press q to leave)</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="install">
+  <h2>Install it without regrets</h2>
+  <ol class="steps">
+    <li><h3>Back up your files</h3><p>Copy anything important to an external drive or cloud storage. Installing can erase a disk.</p></li>
+    <li><h3>Download the image</h3><p>Get the ISO file from the distro's official website, and verify its checksum if the site gives one.</p></li>
+    <li><h3>Make a bootable USB stick</h3><p>Use Fedora Media Writer, balenaEtcher, Rufus or Ventoy. The stick gets wiped, so use an empty one.</p></li>
+    <li><h3>Boot from the stick</h3><p>Restart and open the boot menu, often with F12, F10, F9 or Esc. The key depends on the maker.</p></li>
+    <li><h3>Try before installing</h3><p>Most images run live from USB. Check Wi-Fi, sound, graphics and the trackpad.</p></li>
+    <li><h3>Install</h3><p>Choose to replace the old system or install alongside it, then follow the installer.</p></li>
+    <li><h3>Update and settle in</h3><p>Run updates, install any recommended drivers and set up automatic snapshots or backups.</p></li>
+  </ol>
+  <div class="warn">
+    <h3>Check these first</h3>
+    <ul>
+      <li><b>Dual booting with Windows:</b> save your BitLocker recovery key before changing partitions.</li>
+      <li><b>Secure Boot:</b> many large distros support it. Others need it turned off in the firmware settings.</li>
+      <li><b>Macs:</b> Apple silicon Macs cannot boot ordinary Linux images. Look at the Asahi Linux project.</li>
+      <li><b>Not ready yet?</b> Run a distro inside VirtualBox or GNOME Boxes, or use WSL on Windows.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="words">
+  <h2>Glossary</h2>
+  <div class="gloss">
+    <details><summary>Distro</summary><p>Short for distribution: a complete operating system built around the Linux kernel.</p></details>
+    <details><summary>Kernel</summary><p>The core program that manages hardware and runs other programs.</p></details>
+    <details><summary>Shell and terminal</summary><p>The terminal is the window. The shell, such as bash or zsh, reads the commands you type into it.</p></details>
+    <details><summary>Repository</summary><p>A server full of packaged software that your package manager downloads from.</p></details>
+    <details><summary>Root</summary><p>The administrator account. Also the top folder of the file system, written as /.</p></details>
+    <details><summary>ISO</summary><p>A single file containing an installer image, which you write to a USB stick.</p></details>
+    <details><summary>Live USB</summary><p>A stick that runs the system without installing it.</p></details>
+    <details><summary>Dual boot</summary><p>Two operating systems on one computer. You pick one at start-up.</p></details>
+    <details><summary>Open source</summary><p>Software whose source code anyone may read, change and share under its licence.</p></details>
+  </div>
+</section>
+
+<section id="credits">
+  <h2>Image credits</h2>
+  <p class="lead">Images come from Wikimedia Commons. Each stays under its own licence, including the edited versions here. Distro names and logos are trademarks of their owners. This is an independent guide, not affiliated with any of them.</p>
+  <details><summary>Show all credits</summary><ul class="credits">
+<li><a href="https://commons.wikimedia.org/wiki/File:Tux.svg" target="_blank" rel="noopener">Tux</a>. Larry Ewing (lewing@isc.tamu.edu) and The GIMP; vector version by Simon Budig and Garrett LeSage. free use with attribution. Changes: trimmed, resized, converted to WebP.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:LinuxCon_Europe_Linus_Torvalds_03_(cropped).jpg" target="_blank" rel="noopener">LinuxCon Europe Linus Torvalds 03 (cropped)</a>. Krd (photo), Von Sprat (crop). <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Changes: cropped, resized, converted to WebP.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Debian_13_(Trixie)_screenshot_-_using_GNOME_desktop.png" target="_blank" rel="noopener">Debian 13 (Trixie) screenshot - using GNOME desktop</a>. The Debian Project. <a href="http://www.gnu.org/licenses/gpl.html" target="_blank" rel="noopener">GPL</a>. Changes: resized and converted to WebP; some also cropped.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Ubuntu_26.04_LTS_default_desktop_-_English.png" target="_blank" rel="noopener">Ubuntu 26.04 LTS default desktop - English</a>. Canonical Limited. <a href="http://www.gnu.org/licenses/gpl.html" target="_blank" rel="noopener">GPL</a>. Changes: resized and converted to WebP; some also cropped.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Linux_Mint_22.3_%22Zena%22_-_English.png" target="_blank" rel="noopener">Linux Mint 22.3 &quot;Zena&quot; - English</a>. Linux Mint Team. <a href="http://www.gnu.org/licenses/gpl.html" target="_blank" rel="noopener">GPL</a>. Changes: resized and converted to WebP; some also cropped.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Pop!_OS_24.04_LTS_custom_Pop_wallpaper_-_English.png" target="_blank" rel="noopener">Pop! OS 24.04 LTS custom Pop wallpaper - English</a>. System76. <a href="http://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GPLv3</a>. Changes: resized and converted to WebP; some also cropped.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Zorin_OS_17.3_Desktop.png" target="_blank" rel="noopener">Zorin OS 17.3 Desktop</a>. Average USA patriot. <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a>. Changes: resized and converted to WebP; some also cropped.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Elementary_OS_8.0_default_desktop_-_English.png" target="_blank" rel="noopener">Elementary OS 8.0 default desktop - English</a>. elementary, Inc.. <a href="http://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GPLv3</a>. Changes: resized and converted to WebP; some also cropped.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Fedora_Workstation_42.png" target="_blank" rel="noopener">Fedora Workstation 42</a>. The Fedora Project. <a href="http://www.gnu.org/licenses/gpl.html" target="_blank" rel="noopener">GPL</a>. Changes: resized and converted to WebP; some also cropped.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Rocky_Linux_10_Workstation.png" target="_blank" rel="noopener">Rocky Linux 10 Workstation</a>. OS: Rocky Enterprise Software Foundation, Screenshot: ZalnaRs. <a href="http://www.gnu.org/licenses/gpl.html" target="_blank" rel="noopener">GPL</a>. Changes: resized and converted to WebP; some also cropped.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Arch_Linux_screenshot,_12.06.2024.png" target="_blank" rel="noopener">Arch Linux screenshot, 12.06.2024</a>. Arch Linux developers. <a href="http://www.gnu.org/licenses/gpl.html" target="_blank" rel="noopener">GPL</a>. Changes: resized and converted to WebP; some also cropped.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:EndeavourOS_Titan_2026.03.06.png" target="_blank" rel="noopener">EndeavourOS Titan 2026.03.06</a>. Bryan Poerwoatmodjo, Fernando Omiechuk Frozi, Johannes Kamprad, Manuel, et al. <a href="http://www.gnu.org/licenses/gpl.html" target="_blank" rel="noopener">GPL</a>. Changes: resized and converted to WebP; some also cropped.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:CachyOS_2024.01.21_GNOME_default_desktop_-_English.png" target="_blank" rel="noopener">CachyOS 2024.01.21 GNOME default desktop - English</a>. CachyOS Team. <a href="http://www.gnu.org/licenses/gpl.html" target="_blank" rel="noopener">GPL</a>. Changes: resized and converted to WebP; some also cropped.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Manjaro-xfce4-with-wikipedia-222.png" target="_blank" rel="noopener">Manjaro-xfce4-with-wikipedia-222</a>. Manjaro GmbH &amp; Co. KG. <a href="http://www.gnu.org/licenses/gpl.html" target="_blank" rel="noopener">GPL</a>. Changes: resized and converted to WebP; some also cropped.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:KDE_Plasma_6_screenshot_(openSUSE_dark_mode).png" target="_blank" rel="noopener">KDE Plasma 6 screenshot (openSUSE dark mode)</a>. Software: KDE Project and openSUSE Screenshot:   VulcanSphere. <a href="http://www.gnu.org/licenses/gpl.html" target="_blank" rel="noopener">GPL</a>. Changes: resized and converted to WebP; some also cropped.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Gentoo_Live_GUI_USB_running_KDE.png" target="_blank" rel="noopener">Gentoo Live GUI USB running KDE</a>. Gentoo and KDE Developers. <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Changes: resized and converted to WebP; some also cropped.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:NixOS_21.11_GNOME_default_desktop_-_English.png" target="_blank" rel="noopener">NixOS 21.11 GNOME default desktop - English</a>. NixOS contributors (NixOS Foundation). <a href="http://www.gnu.org/licenses/gpl.html" target="_blank" rel="noopener">GPL</a>. Changes: resized and converted to WebP; some also cropped.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Alpine_Linux_3.19_in_Xfce_4.19.png" target="_blank" rel="noopener">Alpine Linux 3.19 in Xfce 4.19</a>. GatoVerde95. <a href="http://www.gnu.org/licenses/gpl.html" target="_blank" rel="noopener">GPL</a>. Changes: resized and converted to WebP; some also cropped.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Kali_Linux_2021.2.png" target="_blank" rel="noopener">Kali Linux 2021.2</a>. Purpurreiher. <a href="http://www.gnu.org/licenses/gpl.html" target="_blank" rel="noopener">GPL</a>. Changes: resized and converted to WebP; some also cropped.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:MX_Linux-21.1.en.png" target="_blank" rel="noopener">MX Linux-21.1.en</a>. MX Linux dev team. <a href="http://www.gnu.org/licenses/gpl.html" target="_blank" rel="noopener">GPL</a>. Changes: resized and converted to WebP; some also cropped.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:GNOME_43.png" target="_blank" rel="noopener">GNOME 43</a>. The GNOME project. <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Changes: resized and converted to WebP; some also cropped.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:KDE_Plasma_6.6.4.png" target="_blank" rel="noopener">KDE Plasma 6.6.4</a>. Jonahplayz. <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener">CC0</a>. Changes: resized and converted to WebP; some also cropped.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:XFCE_4.20.png" target="_blank" rel="noopener">XFCE 4.20</a>. Author not stated (see the file page). <a href="http://www.gnu.org/licenses/gpl.html" target="_blank" rel="noopener">GPL</a>. Changes: resized and converted to WebP; some also cropped.</li>
+  </ul></details>
+</section>
+</main>
+
+<footer><a href="#start">Back to the family tree</a></footer>
+
+<dialog id="zoom" aria-label="Screenshot"><img alt=""><p></p><button type="button" id="zoom-close">Close</button></dialog>
+<script src="chooser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

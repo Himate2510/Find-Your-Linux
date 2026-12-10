@@ -35,18 +35,18 @@ D = [
 NAME = {d[0]: d[1] for d in D}
 
 def node(k, children=''):
-    return f'<li><a class="node" href="distros.html#d-{k}">{e(NAME[k])}</a>{children}</li>'
+    return f'<li><a class="node" href="distros.html#d-{k}"><b>{e(NAME[k])}</b></a>{children}</li>'
 def ul(*items):
     return '<ul>' + ''.join(items) + '</ul>'
 
 tree = {
  'deb': ul(node('debian', ul(node('ubuntu', ul(node('mint'), node('popos'), node('zorin'), node('elementary'))), node('mx'), node('kali')))),
- 'rh': ul(node('fedora', ul('<li><span class="node ghost">Red Hat Enterprise Linux</span>' + ul(node('rocky')) + '</li>'))),
+ 'rh': ul(node('fedora', ul('<li><span class="node ghost"><b>Red Hat Enterprise Linux</b></span>' + ul(node('rocky')) + '</li>'))),
  'arch': ul(node('arch', ul(node('endeavour'), node('manjaro'), node('cachyos')))),
  'suse': ul(node('opensuse')),
  'ind': ul(node('gentoo'), node('nixos'), node('alpine')),
 }
-TREE = ''.join(f'<div class="branch f-{k}"><h3>{e(FAM[k])}</h3>{tree[k]}</div>' for k in FAM)
+TREE = ''.join(f'<div class="branch f-{k}"><h3><span>{e(FAM[k])}</span></h3>{tree[k]}</div>' for k in FAM)
 
 def stagger(markup):
     out, depth = '', 0
@@ -144,7 +144,7 @@ DIALOG = '\n<dialog id="zoom" aria-label="Screenshot"><img alt=""><p></p><button
 shell = (SRC / 'shell.html').read_text()
 for i, (slug, label, title, desc, scripts) in enumerate(PAGES):
     nav = ''.join(f'<a href="{s}.html"{" aria-current=page" if s == slug else ""}>{l}</a>' for s, l, *_ in ORDER)
-    nxt = f'<p class="next">Next: <a href="{ORDER[i+1][0]}.html">{ORDER[i+1][2]}</a></p>' if label and i + 1 < len(ORDER) else ''
+    nxt = f'<a class="next" href="{ORDER[i+1][0]}.html"><span>Next stop</span><b>{ORDER[i+1][2]}</b></a>' if label and i + 1 < len(ORDER) else ''
     body = (SRC / 'pages' / f'{slug}.html').read_text()
     for key, val in (('TREE', TREE), ('CARDS', CARDS), ('CREDITS', CREDITS), ('APPS', APPHTML), ('CATCHIPS', CATCHIPS), ('REQROWS', REQROWS)):
         body = body.replace('{{' + key + '}}', val)
